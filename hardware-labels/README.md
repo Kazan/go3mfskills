@@ -12,10 +12,12 @@ Everything is generated from one data file, [`hardware.json`](./hardware.json).
 |---|---|---|
 | [`hardware.json`](./hardware.json) | Master matrix: hardware types, sizes, lengths and icon paths | **Yes:** this is the source of truth |
 | [`generate.mjs`](./generate.mjs) | Checks the JSON, holds the icon drawings, and writes the sheets and raw icons | Only to add or change drawings or layout |
+| [`catalog.mjs`](./catalog.mjs) | Validation for `hardware.json` and the allowed `category`, `head` and `drive` values, shared by `generate.mjs` and the MCP server | Only to change the rules or vocabularies |
 | [`flatten_icons.py`](./flatten_icons.py) | Turns `icons/*.svg` into single solid shapes sized in mm | Rarely |
 | `hardware-labels-m*.svg` | Generated paper label sheets, one per thread size | No (generated) |
 | `icons/*.svg` | Generated solid icons, one per hardware type | No (generated) |
 | `.venv/` | Local Python environment for the flatten step (git-ignored) | No |
+| [`mcp-impl/`](./mcp-impl/README.md) | Read-only MCP server that lets AI agents search for and fetch the icons | See its README |
 
 ## Regenerating
 
@@ -47,6 +49,10 @@ python3 -m venv .venv
       "id": "socket_head_cap_screw",
       "name": "Socket-head cap screw",
       "note": "Hex socket; length below head",
+      "category": "screw",
+      "head": "socket",
+      "drive": "hex_socket",
+      "aliases": ["SHCS", "Allen screw"],
       "icon": "icons/socket_head_cap_screw.svg",
       "glyphs": ["socket", "hexDrive"],
       "sizing": "thread-length",
@@ -61,10 +67,19 @@ python3 -m venv .venv
 | `id` | snake_case, unique. Also the icon filename. |
 | `name` | Row name printed beside the labels on the sheet (not on the label itself). Must be unique. |
 | `note` | Short description under the row name. |
+| `category` | `screw`, `bolt`, `nut` or `washer`. Nuts and washers must use `thread` sizing; screws and bolts can't. |
+| `head` | Screws and bolts only, and required for them: `socket`, `button`, `low_profile`, `countersunk`, `pan`, `hex` or `round`. |
+| `drive` | Screws and bolts only, and required for them: `hex_socket`, `phillips`, `pozidriv`, `external_hex` or `none`. |
+| `aliases` | Optional. Other names people search for, such as `"Allen screw"` or `"coach bolt"`. Not empty, and unique ignoring case. |
 | `icon` | Must be exactly `icons/<id>.svg`. |
 | `glyphs` | Names of drawings in the `icons` object in `generate.mjs`. Two for screws and bolts (`[profile, head/drive]`), one for nuts and washers. |
 | `sizing` | How sizes are written; see below. |
 | `sizes` | Shape depends on `sizing`. |
+
+`category`, `head`, `drive` and `aliases` are only used for searching, by
+the [MCP server](./mcp-impl/README.md). They don't appear on the sheets. To
+allow a new head or drive value, add it to `HEADS` or `DRIVES` in
+[`catalog.mjs`](./catalog.mjs).
 
 ### Sizing kinds
 
@@ -87,7 +102,7 @@ Lengths are in mm, in strictly ascending order, with no duplicates.
 
 ### What the validation checks
 
-Every run checks the JSON first. If anything is wrong, it lists every problem
+Every run checks the JSON first, using [`catalog.mjs`](./catalog.mjs). If anything is wrong, it lists every problem
 and stops without writing any files. It catches:
 
 - JSON syntax errors, a wrong root shape, or `units` that isn't `"mm"`
@@ -100,6 +115,9 @@ and stops without writing any files. It catches:
   numbers or `null` in thread lists), duplicate or unordered sizes
 - lengths that aren't positive numbers in strictly ascending order
 - a wood diameter with no matching M sheet
+- a missing or unknown `category`; `head` or `drive` missing or unknown on a
+  screw or bolt, or present on a nut or washer; sizing that doesn't suit the
+  category; empty or duplicate `aliases`
 
 ## Common tasks
 
@@ -111,8 +129,10 @@ Adding a new thread size, for example `"M12"`, to any entry creates a new
 
 ### Add a hardware type that can reuse existing drawings
 
-Add an entry to `hardware.json` that uses existing `glyphs`, then regenerate.
-The icon file is created automatically.
+Add an entry to `hardware.json` that uses existing `glyphs`, with its
+`category` (and `head` and `drive` for screws and bolts), then regenerate.
+The icon file is created automatically. Rebuild the MCP server's Docker image
+so agents see the new type.
 
 ### Add a hardware type that needs a new drawing
 

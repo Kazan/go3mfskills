@@ -1,8 +1,9 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { sizeNumber, validateHardware } from './catalog.mjs';
 
 // Run with: node hardware-labels/generate.mjs
-// Hardware types, sizes, lengths and icon paths live in hardware.json; it is validated on every run.
+// Hardware types, sizes, lengths and icon paths live in hardware.json; it is validated on every run (see catalog.mjs).
 const outputDirectory = fileURLToPath(new URL('.', import.meta.url));
 const labelWidth = 38;
 const labelHeight = 12;
@@ -39,84 +40,6 @@ const icons = {
 };
 
 
-const SIZING = new Set(['thread', 'thread-length', 'diameter-length']);
-const ENTRY_KEYS = ['id', 'name', 'note', 'icon', 'glyphs', 'sizing', 'sizes'];
-const metricPattern = /^M\d+(\.\d+)?$/;
-const diameterPattern = /^\d+(\.\d+)?$/;
-const sizeNumber = key => Number(key.replace(/^M/, ''));
-
-// Validates hardware.json and returns every problem found, so one run reports them all.
-function validateHardware(data) {
-  const errors = [];
-  const fail = (where, message) => errors.push(`${where}: ${message}`);
-  const isAscending = values => values.every((value, index) => index === 0 || value > values[index - 1]);
-  if (!data || typeof data !== 'object' || Array.isArray(data)) return ['root: must be an object'];
-  const extraRootKeys = Object.keys(data).filter(key => !['units', 'hardware'].includes(key));
-  if (extraRootKeys.length) fail('root', `unknown keys ${extraRootKeys.join(', ')}`);
-  if (data.units !== 'mm') fail('units', 'must be "mm"');
-  if (!Array.isArray(data.hardware) || data.hardware.length === 0) return [...errors, 'hardware: must be a non-empty array'];
-
-  const ids = new Set();
-  const names = new Set();
-  const metricSizes = new Set();
-  data.hardware.forEach((entry, index) => {
-    const where = `hardware[${index}]${typeof entry?.id === 'string' ? ` (${entry.id})` : ''}`;
-    if (!entry || typeof entry !== 'object') return fail(where, 'must be an object');
-    const missing = ENTRY_KEYS.filter(key => !(key in entry));
-    const unknown = Object.keys(entry).filter(key => !ENTRY_KEYS.includes(key));
-    if (missing.length) fail(where, `missing ${missing.join(', ')}`);
-    if (unknown.length) fail(where, `unknown keys ${unknown.join(', ')}`);
-    if (typeof entry.id !== 'string' || !/^[a-z0-9]+(_[a-z0-9]+)*$/.test(entry.id)) fail(where, 'id must be snake_case');
-    else if (ids.has(entry.id)) fail(where, 'duplicate id');
-    else ids.add(entry.id);
-    for (const key of ['name', 'note']) {
-      if (typeof entry[key] !== 'string' || !entry[key].trim()) fail(where, `${key} must be a non-empty string`);
-    }
-    if (names.has(entry.name)) fail(where, 'duplicate name');
-    names.add(entry.name);
-    if (entry.icon !== `icons/${entry.id}.svg`) fail(where, `icon must be "icons/${entry.id}.svg"`);
-    if (!SIZING.has(entry.sizing)) fail(where, `sizing must be one of ${[...SIZING].join(', ')}`);
-    const glyphCount = entry.sizing === 'thread' ? 1 : 2;
-    if (!Array.isArray(entry.glyphs) || entry.glyphs.length !== glyphCount) {
-      fail(where, `glyphs must list ${glyphCount} glyph${glyphCount > 1 ? 's (profile, head/drive)' : ''}`);
-    } else {
-      for (const glyph of entry.glyphs) if (!Object.hasOwn(icons, glyph)) fail(where, `unknown glyph "${glyph}"`);
-    }
-
-    if (entry.sizing === 'thread') {
-      if (!Array.isArray(entry.sizes) || entry.sizes.length === 0) return fail(where, 'sizes must be a non-empty array of thread sizes');
-      const validSizes = entry.sizes.filter(size => typeof size === 'string' && metricPattern.test(size));
-      for (const size of entry.sizes) {
-        if (!validSizes.includes(size)) fail(where, `${JSON.stringify(size)} is not a thread size like "M3"`);
-      }
-      validSizes.forEach(size => metricSizes.add(size));
-      if (new Set(entry.sizes).size !== entry.sizes.length) fail(where, 'sizes has duplicates');
-      else if (validSizes.length === entry.sizes.length && !isAscending(validSizes.map(sizeNumber))) fail(where, 'sizes must be in ascending order');
-      return;
-    }
-    if (!entry.sizes || typeof entry.sizes !== 'object' || Array.isArray(entry.sizes) || !Object.keys(entry.sizes).length) {
-      return fail(where, 'sizes must be a non-empty object of size -> lengths');
-    }
-    const keyPattern = entry.sizing === 'thread-length' ? metricPattern : diameterPattern;
-    const keys = Object.keys(entry.sizes);
-    for (const key of keys) {
-      if (!keyPattern.test(key)) fail(where, `"${key}" must look like ${entry.sizing === 'thread-length' ? 'M3' : '3 (wood diameter, no M)'}`);
-      else if (entry.sizing === 'thread-length') metricSizes.add(key);
-      const lengths = entry.sizes[key];
-      if (!Array.isArray(lengths) || lengths.length === 0) fail(`${where} ${key}`, 'must be a non-empty array of lengths');
-      else if (!lengths.every(length => Number.isFinite(length) && length > 0)) fail(`${where} ${key}`, 'lengths must be positive numbers');
-      else if (!isAscending(lengths)) fail(`${where} ${key}`, 'lengths must be strictly ascending with no duplicates');
-    }
-  });
-  for (const entry of data.hardware) {
-    if (entry?.sizing !== 'diameter-length' || !entry.sizes || typeof entry.sizes !== 'object') continue;
-    for (const key of Object.keys(entry.sizes)) {
-      if (diameterPattern.test(key) && !metricSizes.has(`M${key}`)) fail(`${entry.id} ${key}`, `no M${key} sheet exists to hold this wood diameter`);
-    }
-  }
-  return errors;
-}
-
 const hardwareFile = new URL('hardware.json', import.meta.url);
 let hardware;
 try {
@@ -125,7 +48,7 @@ try {
   console.error(`hardware.json could not be read: ${error.message}`);
   process.exit(1);
 }
-const problems = validateHardware(hardware);
+const problems = validateHardware(hardware, { glyphs: Object.keys(icons) });
 if (problems.length) {
   console.error(`hardware.json is invalid:\n  - ${problems.join('\n  - ')}`);
   process.exit(1);

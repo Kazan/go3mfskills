@@ -1,0 +1,8 @@
+# Allowlist for the build context (hardware-labels/). Docker reads this file because it sits next to the Dockerfile.
+*
+!hardware.json
+!catalog.mjs
+!icons/*.svg
+!mcp-impl/package.json
+!mcp-impl/package-lock.json
+!mcp-impl/src/
