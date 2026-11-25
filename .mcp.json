@@ -1,0 +1,22 @@
+{
+	"mcpServers": {
+		"hardware-icons": {
+			"type": "stdio",
+			"command": "docker",
+			"args": [
+				"run",
+				"-i",
+				"--rm",
+				"--network",
+				"none",
+				"--read-only",
+				"--cap-drop",
+				"ALL",
+				"hardware-icons-mcp"
+			],
+			"tools": [
+				"*"
+			]
+		}
+	}
+}

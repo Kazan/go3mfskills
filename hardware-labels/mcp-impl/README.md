@@ -17,11 +17,12 @@ Build the image from the repository root:
 docker build -f hardware-labels/mcp-impl/Dockerfile -t hardware-icons-mcp hardware-labels
 ```
 
-Then add it to your MCP client. For example, in VS Code `mcp.json`:
+Then add it to your MCP client. This repository's root `.mcp.json` (read by
+VS Code and other MCP clients) already registers it:
 
 ```json
 {
-  "servers": {
+  "mcpServers": {
     "hardware-icons": {
       "type": "stdio",
       "command": "docker",
