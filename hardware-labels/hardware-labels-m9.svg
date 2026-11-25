@@ -1,0 +1,696 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="543mm" height="240mm" viewBox="0 0 543 240" role="img" aria-labelledby="sheet-title sheet-description">
+  <title id="sheet-title">M9 hardware and carriage bolt organizer labels</title>
+  <desc id="sheet-description">14 named hardware rows. Each removable label is 38 by 12 mm with 2 mm gaps. Screws and bolts pair a profile with a head/drive view; nuts and washers use one icon. Labels contain icons and editable sizing text only. Black on white. Suggested lengths in millimeters, not a certified availability catalog. Icons identify types and are not dimensionally scaled. M denotes machine thread; wood screws use diameter x length without M. Carriage-bolt length is measured below the head. Nuts and washers use nominal thread size.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #000; }
+      .heading { font-size: 6px; font-weight: 700; }
+      .subtitle { font-size: 3px; }
+      .row-name { font-size: 3.25px; font-weight: 700; }
+      .row-note { font-size: 2.55px; }
+      .label-text { font-size: 3.8px; font-weight: 700; dominant-baseline: middle; }
+      .cut-border { fill: #fff; stroke: #000; stroke-width: 0.15; }
+      .footer { font-size: 2.7px; }
+    </style>
+    <symbol id="icon-socket" viewBox="0 0 28 28"><path d="M10 10H18V25L16 27H12L10 25Z"/><path d="M10 15L18 13M10 19L18 17M10 23L18 21" fill="none" stroke="white" stroke-width="1.6"/><rect x="5" y="1" width="18" height="10" rx="1.5"/></symbol>
+    <symbol id="icon-button" viewBox="0 0 28 28"><path d="M10 10H18V25L16 27H12L10 25Z"/><path d="M10 15L18 13M10 19L18 17M10 23L18 21" fill="none" stroke="white" stroke-width="1.6"/><path d="M3 9Q4 1 14 1Q24 1 25 9V11H3Z"/></symbol>
+    <symbol id="icon-wideHead" viewBox="0 0 28 28"><path d="M10 10H18V25L16 27H12L10 25Z"/><path d="M10 15L18 13M10 19L18 17M10 23L18 21" fill="none" stroke="white" stroke-width="1.6"/><path d="M3 5.5L1 7V8.5C1 10.16 6.82 11.5 14 11.5S27 10.16 27 8.5V7L25 5.5Z"/><ellipse cx="14" cy="5.5" rx="11" ry="3"/><path d="M4 6.8C6 7.9 9.7 8.4 14 8.4S22 7.9 24 6.8L25 7.8C23 9.2 18.9 9.9 14 9.9S5 9.2 3 7.8Z" fill="white"/></symbol>
+    <symbol id="icon-countersunk" viewBox="0 0 28 28"><path d="M10 10H18V25L16 27H12L10 25Z"/><path d="M10 15L18 13M10 19L18 17M10 23L18 21" fill="none" stroke="white" stroke-width="1.6"/><path d="M1 2H27L18 11H10Z"/></symbol>
+    <symbol id="icon-woodCountersunk" viewBox="0 0 28 28"><path d="M10 10H18V18L14 28L10 18Z"/><path d="M10 15L18 12M10 20L18 17" fill="none" stroke="white" stroke-width="1.6"/><path d="M1 2H27L18 11H10Z"/></symbol>
+    <symbol id="icon-carriage" viewBox="0 0 28 28"><path d="M10 12H18V25L16 27H12L10 25Z"/><path d="M10 16.5L18 14.5M10 20.5L18 18.5M10 24.5L18 22.5" fill="none" stroke="white" stroke-width="1.6"/><path d="M8 8H20V13H8Z"/><path d="M2 8V6Q2 1 14 1Q26 1 26 6V8Z"/></symbol>
+    <symbol id="icon-bolt" viewBox="0 0 28 28"><path d="M10 10H18V25L16 27H12L10 25Z"/><path d="M10 15L18 13M10 19L18 17M10 23L18 21" fill="none" stroke="white" stroke-width="1.6"/><path d="M6 1H22L25 5L22 10H6L3 5Z"/><path d="M6 1L9 5V10M22 1L19 5V10" fill="none" stroke="white" stroke-width="1.6"/></symbol>
+    <symbol id="icon-pan" viewBox="0 0 28 28"><path d="M10 10H18V25L16 27H12L10 25Z"/><path d="M10 15L18 13M10 19L18 17M10 23L18 21" fill="none" stroke="white" stroke-width="1.6"/><path d="M4 10V5Q14 -3 24 5V10Z"/></symbol>
+    <symbol id="icon-hexDrive" viewBox="0 0 28 28"><circle cx="14" cy="14" r="13"/><path d="M14 6L21 10V18L14 22L7 18V10Z" fill="white"/></symbol>
+    <symbol id="icon-phDrive" viewBox="0 0 28 28"><circle cx="14" cy="14" r="13"/><path d="M12 5H16L17 11L23 12V16L17 17L16 23H12L11 17L5 16V12L11 11Z" fill="white"/></symbol>
+    <symbol id="icon-pzDrive" viewBox="0 0 28 28"><circle cx="14" cy="14" r="13"/><path d="M12 5H16V12H23V16H16V23H12V16H5V12H12Z" fill="white"/><path d="M7 7L10 10M18 18L21 21M18 10L21 7M7 21L10 18" stroke="white" stroke-width="1.8"/></symbol>
+    <symbol id="icon-externalHex" viewBox="0 0 28 28"><path d="M7 3H21L27 14L21 25H7L1 14Z"/></symbol>
+    <symbol id="icon-carriageHead" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12"/><circle cx="14" cy="14" r="8.5" fill="none" stroke="white" stroke-width="1.8"/></symbol>
+    <symbol id="icon-nut" viewBox="0 0 28 28"><path d="M7 3H21L27 14L21 25H7L1 14Z"/><circle cx="14" cy="14" r="5.5" fill="white"/></symbol>
+    <symbol id="icon-nyloc" viewBox="0 0 28 28"><path d="M7 3H21L27 14L21 25H7L1 14Z"/><circle cx="14" cy="14" r="8.3" fill="none" stroke="white" stroke-width="1.8"/><circle cx="14" cy="14" r="5.5" fill="white"/></symbol>
+    <symbol id="icon-acorn" viewBox="0 0 28 28"><path d="M2 7L6 3H15L19 7V21L15 25H6L2 21Z"/><path d="M15 5Q26 6 27 14Q26 22 15 23Z"/><ellipse cx="6" cy="14" rx="2.5" ry="4" fill="white"/><path d="M9.5 11.5L14 12.2M9.5 16.5L14 15.8" fill="none" stroke="white" stroke-width="1.6"/></symbol>
+    <symbol id="icon-wing" viewBox="0 0 28 28"><path d="M9 12L3 3Q0 1 1 7L4 19H24L27 7Q28 1 25 3L19 12Z"/><rect x="8" y="10" width="12" height="15" rx="2"/><ellipse cx="14" cy="15.5" rx="3.5" ry="2" fill="white"/></symbol>
+    <symbol id="icon-washer" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12"/><circle cx="14" cy="14" r="6" fill="white"/></symbol>
+    <symbol id="icon-split" viewBox="0 0 28 28"><path d="M17.9 5.9A9 9 0 1 0 22.1 10.1" fill="none" stroke="black" stroke-width="6" stroke-linecap="butt"/></symbol>
+    <symbol id="icon-serrated" viewBox="0 0 28 28"><path d="M14 0L17 4L21 2L22 7L27 7L25 12L28 15L24 18L25 23L20 23L18 28L14 25L10 28L8 23L3 23L4 18L0 15L3 12L1 7L6 7L7 2L11 4Z"/><circle cx="14" cy="14" r="6" fill="white"/></symbol>
+  </defs>
+  <rect width="543" height="240" fill="#fff"/>
+  <text class="heading" x="4" y="10">M9 HARDWARE + CARRIAGE BOLTS</text>
+  <text class="subtitle" x="4" y="17">38 x 12 mm labels | 2 mm gaps | Lengths in mm | Print at 100% / actual size; do not fit to page</text>
+  <text class="subtitle" x="4" y="23">Hardware type / description</text>
+  <text class="subtitle" x="61" y="23">Cut individual labels below. Row names are a reference key, outside the labels.</text>
+  <g class="hardware-row" data-hardware="socket">
+    <text class="row-name" x="4" y="34.6">Socket-head cap screw</text>
+    <text class="row-note" x="4" y="39">Hex socket; length below head</text>
+    <g class="label" data-hardware="socket" data-thread="M9" data-length="12" transform="translate(61 30)">
+      <title>Socket-head cap screw: M9 x 12 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-socket" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 12</text>
+    </g>
+    <g class="label" data-hardware="socket" data-thread="M9" data-length="16" transform="translate(101 30)">
+      <title>Socket-head cap screw: M9 x 16 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-socket" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 16</text>
+    </g>
+    <g class="label" data-hardware="socket" data-thread="M9" data-length="20" transform="translate(141 30)">
+      <title>Socket-head cap screw: M9 x 20 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-socket" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 20</text>
+    </g>
+    <g class="label" data-hardware="socket" data-thread="M9" data-length="25" transform="translate(181 30)">
+      <title>Socket-head cap screw: M9 x 25 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-socket" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 25</text>
+    </g>
+    <g class="label" data-hardware="socket" data-thread="M9" data-length="30" transform="translate(221 30)">
+      <title>Socket-head cap screw: M9 x 30 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-socket" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 30</text>
+    </g>
+    <g class="label" data-hardware="socket" data-thread="M9" data-length="35" transform="translate(261 30)">
+      <title>Socket-head cap screw: M9 x 35 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-socket" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 35</text>
+    </g>
+    <g class="label" data-hardware="socket" data-thread="M9" data-length="40" transform="translate(301 30)">
+      <title>Socket-head cap screw: M9 x 40 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-socket" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 40</text>
+    </g>
+    <g class="label" data-hardware="socket" data-thread="M9" data-length="45" transform="translate(341 30)">
+      <title>Socket-head cap screw: M9 x 45 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-socket" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 45</text>
+    </g>
+    <g class="label" data-hardware="socket" data-thread="M9" data-length="50" transform="translate(381 30)">
+      <title>Socket-head cap screw: M9 x 50 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-socket" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 50</text>
+    </g>
+    <g class="label" data-hardware="socket" data-thread="M9" data-length="60" transform="translate(421 30)">
+      <title>Socket-head cap screw: M9 x 60 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-socket" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 60</text>
+    </g>
+    <g class="label" data-hardware="socket" data-thread="M9" data-length="70" transform="translate(461 30)">
+      <title>Socket-head cap screw: M9 x 70 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-socket" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 70</text>
+    </g>
+    <g class="label" data-hardware="socket" data-thread="M9" data-length="80" transform="translate(501 30)">
+      <title>Socket-head cap screw: M9 x 80 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-socket" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 80</text>
+    </g>
+  </g>
+  <g class="hardware-row" data-hardware="button">
+    <text class="row-name" x="4" y="48.6">Button-head screw</text>
+    <text class="row-note" x="4" y="53">Hex socket; length below head</text>
+    <g class="label" data-hardware="button" data-thread="M9" data-length="12" transform="translate(61 44)">
+      <title>Button-head screw: M9 x 12 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-button" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 12</text>
+    </g>
+    <g class="label" data-hardware="button" data-thread="M9" data-length="16" transform="translate(101 44)">
+      <title>Button-head screw: M9 x 16 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-button" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 16</text>
+    </g>
+    <g class="label" data-hardware="button" data-thread="M9" data-length="20" transform="translate(141 44)">
+      <title>Button-head screw: M9 x 20 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-button" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 20</text>
+    </g>
+    <g class="label" data-hardware="button" data-thread="M9" data-length="25" transform="translate(181 44)">
+      <title>Button-head screw: M9 x 25 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-button" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 25</text>
+    </g>
+    <g class="label" data-hardware="button" data-thread="M9" data-length="30" transform="translate(221 44)">
+      <title>Button-head screw: M9 x 30 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-button" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 30</text>
+    </g>
+    <g class="label" data-hardware="button" data-thread="M9" data-length="35" transform="translate(261 44)">
+      <title>Button-head screw: M9 x 35 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-button" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 35</text>
+    </g>
+    <g class="label" data-hardware="button" data-thread="M9" data-length="40" transform="translate(301 44)">
+      <title>Button-head screw: M9 x 40 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-button" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 40</text>
+    </g>
+    <g class="label" data-hardware="button" data-thread="M9" data-length="45" transform="translate(341 44)">
+      <title>Button-head screw: M9 x 45 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-button" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 45</text>
+    </g>
+    <g class="label" data-hardware="button" data-thread="M9" data-length="50" transform="translate(381 44)">
+      <title>Button-head screw: M9 x 50 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-button" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 50</text>
+    </g>
+    <g class="label" data-hardware="button" data-thread="M9" data-length="60" transform="translate(421 44)">
+      <title>Button-head screw: M9 x 60 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-button" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 60</text>
+    </g>
+    <g class="label" data-hardware="button" data-thread="M9" data-length="70" transform="translate(461 44)">
+      <title>Button-head screw: M9 x 70 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-button" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 70</text>
+    </g>
+    <g class="label" data-hardware="button" data-thread="M9" data-length="80" transform="translate(501 44)">
+      <title>Button-head screw: M9 x 80 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-button" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 80</text>
+    </g>
+  </g>
+  <g class="hardware-row" data-hardware="wideHead">
+    <text class="row-name" x="4" y="62.6">Low-profile wide-head screw</text>
+    <text class="row-note" x="4" y="67">Hex socket; thin head; length below head</text>
+    <g class="label" data-hardware="wideHead" data-thread="M9" data-length="12" transform="translate(61 58)">
+      <title>Low-profile wide-head screw: M9 x 12 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-wideHead" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 12</text>
+    </g>
+    <g class="label" data-hardware="wideHead" data-thread="M9" data-length="16" transform="translate(101 58)">
+      <title>Low-profile wide-head screw: M9 x 16 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-wideHead" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 16</text>
+    </g>
+    <g class="label" data-hardware="wideHead" data-thread="M9" data-length="20" transform="translate(141 58)">
+      <title>Low-profile wide-head screw: M9 x 20 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-wideHead" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 20</text>
+    </g>
+    <g class="label" data-hardware="wideHead" data-thread="M9" data-length="25" transform="translate(181 58)">
+      <title>Low-profile wide-head screw: M9 x 25 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-wideHead" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 25</text>
+    </g>
+    <g class="label" data-hardware="wideHead" data-thread="M9" data-length="30" transform="translate(221 58)">
+      <title>Low-profile wide-head screw: M9 x 30 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-wideHead" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 30</text>
+    </g>
+    <g class="label" data-hardware="wideHead" data-thread="M9" data-length="35" transform="translate(261 58)">
+      <title>Low-profile wide-head screw: M9 x 35 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-wideHead" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 35</text>
+    </g>
+    <g class="label" data-hardware="wideHead" data-thread="M9" data-length="40" transform="translate(301 58)">
+      <title>Low-profile wide-head screw: M9 x 40 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-wideHead" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 40</text>
+    </g>
+    <g class="label" data-hardware="wideHead" data-thread="M9" data-length="45" transform="translate(341 58)">
+      <title>Low-profile wide-head screw: M9 x 45 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-wideHead" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 45</text>
+    </g>
+    <g class="label" data-hardware="wideHead" data-thread="M9" data-length="50" transform="translate(381 58)">
+      <title>Low-profile wide-head screw: M9 x 50 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-wideHead" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 50</text>
+    </g>
+    <g class="label" data-hardware="wideHead" data-thread="M9" data-length="60" transform="translate(421 58)">
+      <title>Low-profile wide-head screw: M9 x 60 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-wideHead" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 60</text>
+    </g>
+    <g class="label" data-hardware="wideHead" data-thread="M9" data-length="70" transform="translate(461 58)">
+      <title>Low-profile wide-head screw: M9 x 70 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-wideHead" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 70</text>
+    </g>
+    <g class="label" data-hardware="wideHead" data-thread="M9" data-length="80" transform="translate(501 58)">
+      <title>Low-profile wide-head screw: M9 x 80 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-wideHead" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 80</text>
+    </g>
+  </g>
+  <g class="hardware-row" data-hardware="countersunk">
+    <text class="row-name" x="4" y="76.6">Countersunk screw</text>
+    <text class="row-note" x="4" y="81">Hex socket; length includes head</text>
+    <g class="label" data-hardware="countersunk" data-thread="M9" data-length="12" transform="translate(61 72)">
+      <title>Countersunk screw: M9 x 12 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-countersunk" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 12</text>
+    </g>
+    <g class="label" data-hardware="countersunk" data-thread="M9" data-length="16" transform="translate(101 72)">
+      <title>Countersunk screw: M9 x 16 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-countersunk" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 16</text>
+    </g>
+    <g class="label" data-hardware="countersunk" data-thread="M9" data-length="20" transform="translate(141 72)">
+      <title>Countersunk screw: M9 x 20 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-countersunk" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 20</text>
+    </g>
+    <g class="label" data-hardware="countersunk" data-thread="M9" data-length="25" transform="translate(181 72)">
+      <title>Countersunk screw: M9 x 25 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-countersunk" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 25</text>
+    </g>
+    <g class="label" data-hardware="countersunk" data-thread="M9" data-length="30" transform="translate(221 72)">
+      <title>Countersunk screw: M9 x 30 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-countersunk" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 30</text>
+    </g>
+    <g class="label" data-hardware="countersunk" data-thread="M9" data-length="35" transform="translate(261 72)">
+      <title>Countersunk screw: M9 x 35 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-countersunk" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 35</text>
+    </g>
+    <g class="label" data-hardware="countersunk" data-thread="M9" data-length="40" transform="translate(301 72)">
+      <title>Countersunk screw: M9 x 40 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-countersunk" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 40</text>
+    </g>
+    <g class="label" data-hardware="countersunk" data-thread="M9" data-length="45" transform="translate(341 72)">
+      <title>Countersunk screw: M9 x 45 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-countersunk" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 45</text>
+    </g>
+    <g class="label" data-hardware="countersunk" data-thread="M9" data-length="50" transform="translate(381 72)">
+      <title>Countersunk screw: M9 x 50 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-countersunk" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 50</text>
+    </g>
+    <g class="label" data-hardware="countersunk" data-thread="M9" data-length="60" transform="translate(421 72)">
+      <title>Countersunk screw: M9 x 60 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-countersunk" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 60</text>
+    </g>
+    <g class="label" data-hardware="countersunk" data-thread="M9" data-length="70" transform="translate(461 72)">
+      <title>Countersunk screw: M9 x 70 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-countersunk" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 70</text>
+    </g>
+    <g class="label" data-hardware="countersunk" data-thread="M9" data-length="80" transform="translate(501 72)">
+      <title>Countersunk screw: M9 x 80 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-countersunk" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-hexDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 80</text>
+    </g>
+  </g>
+  <g class="hardware-row" data-hardware="bolt">
+    <text class="row-name" x="4" y="90.6">Hex-head bolt</text>
+    <text class="row-note" x="4" y="95">External hex; length below head</text>
+    <g class="label" data-hardware="bolt" data-thread="M9" data-length="20" transform="translate(61 86)">
+      <title>Hex-head bolt: M9 x 20 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-bolt" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-externalHex" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 20</text>
+    </g>
+    <g class="label" data-hardware="bolt" data-thread="M9" data-length="25" transform="translate(101 86)">
+      <title>Hex-head bolt: M9 x 25 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-bolt" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-externalHex" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 25</text>
+    </g>
+    <g class="label" data-hardware="bolt" data-thread="M9" data-length="30" transform="translate(141 86)">
+      <title>Hex-head bolt: M9 x 30 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-bolt" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-externalHex" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 30</text>
+    </g>
+    <g class="label" data-hardware="bolt" data-thread="M9" data-length="35" transform="translate(181 86)">
+      <title>Hex-head bolt: M9 x 35 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-bolt" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-externalHex" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 35</text>
+    </g>
+    <g class="label" data-hardware="bolt" data-thread="M9" data-length="40" transform="translate(221 86)">
+      <title>Hex-head bolt: M9 x 40 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-bolt" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-externalHex" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 40</text>
+    </g>
+    <g class="label" data-hardware="bolt" data-thread="M9" data-length="45" transform="translate(261 86)">
+      <title>Hex-head bolt: M9 x 45 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-bolt" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-externalHex" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 45</text>
+    </g>
+    <g class="label" data-hardware="bolt" data-thread="M9" data-length="50" transform="translate(301 86)">
+      <title>Hex-head bolt: M9 x 50 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-bolt" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-externalHex" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 50</text>
+    </g>
+    <g class="label" data-hardware="bolt" data-thread="M9" data-length="60" transform="translate(341 86)">
+      <title>Hex-head bolt: M9 x 60 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-bolt" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-externalHex" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 60</text>
+    </g>
+    <g class="label" data-hardware="bolt" data-thread="M9" data-length="70" transform="translate(381 86)">
+      <title>Hex-head bolt: M9 x 70 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-bolt" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-externalHex" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 70</text>
+    </g>
+    <g class="label" data-hardware="bolt" data-thread="M9" data-length="80" transform="translate(421 86)">
+      <title>Hex-head bolt: M9 x 80 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-bolt" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-externalHex" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 80</text>
+    </g>
+  </g>
+  <g class="hardware-row" data-hardware="carriage">
+    <text class="row-name" x="4" y="104.6">Carriage / coach bolt</text>
+    <text class="row-note" x="4" y="109">Round head; square neck; length below head</text>
+    <g class="label" data-hardware="carriage" data-thread="M9" data-length="20" transform="translate(61 100)">
+      <title>Carriage / coach bolt: M9 x 20 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-carriage" x="1" y="1.5" width="8.5" height="9"/>
+      <use href="#icon-carriageHead" x="10" y="3.25" width="5.5" height="5.5"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 20</text>
+    </g>
+    <g class="label" data-hardware="carriage" data-thread="M9" data-length="25" transform="translate(101 100)">
+      <title>Carriage / coach bolt: M9 x 25 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-carriage" x="1" y="1.5" width="8.5" height="9"/>
+      <use href="#icon-carriageHead" x="10" y="3.25" width="5.5" height="5.5"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 25</text>
+    </g>
+    <g class="label" data-hardware="carriage" data-thread="M9" data-length="30" transform="translate(141 100)">
+      <title>Carriage / coach bolt: M9 x 30 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-carriage" x="1" y="1.5" width="8.5" height="9"/>
+      <use href="#icon-carriageHead" x="10" y="3.25" width="5.5" height="5.5"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 30</text>
+    </g>
+    <g class="label" data-hardware="carriage" data-thread="M9" data-length="35" transform="translate(181 100)">
+      <title>Carriage / coach bolt: M9 x 35 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-carriage" x="1" y="1.5" width="8.5" height="9"/>
+      <use href="#icon-carriageHead" x="10" y="3.25" width="5.5" height="5.5"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 35</text>
+    </g>
+    <g class="label" data-hardware="carriage" data-thread="M9" data-length="40" transform="translate(221 100)">
+      <title>Carriage / coach bolt: M9 x 40 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-carriage" x="1" y="1.5" width="8.5" height="9"/>
+      <use href="#icon-carriageHead" x="10" y="3.25" width="5.5" height="5.5"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 40</text>
+    </g>
+    <g class="label" data-hardware="carriage" data-thread="M9" data-length="50" transform="translate(261 100)">
+      <title>Carriage / coach bolt: M9 x 50 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-carriage" x="1" y="1.5" width="8.5" height="9"/>
+      <use href="#icon-carriageHead" x="10" y="3.25" width="5.5" height="5.5"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 50</text>
+    </g>
+    <g class="label" data-hardware="carriage" data-thread="M9" data-length="60" transform="translate(301 100)">
+      <title>Carriage / coach bolt: M9 x 60 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-carriage" x="1" y="1.5" width="8.5" height="9"/>
+      <use href="#icon-carriageHead" x="10" y="3.25" width="5.5" height="5.5"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 60</text>
+    </g>
+    <g class="label" data-hardware="carriage" data-thread="M9" data-length="70" transform="translate(341 100)">
+      <title>Carriage / coach bolt: M9 x 70 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-carriage" x="1" y="1.5" width="8.5" height="9"/>
+      <use href="#icon-carriageHead" x="10" y="3.25" width="5.5" height="5.5"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 70</text>
+    </g>
+    <g class="label" data-hardware="carriage" data-thread="M9" data-length="80" transform="translate(381 100)">
+      <title>Carriage / coach bolt: M9 x 80 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-carriage" x="1" y="1.5" width="8.5" height="9"/>
+      <use href="#icon-carriageHead" x="10" y="3.25" width="5.5" height="5.5"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 80</text>
+    </g>
+  </g>
+  <g class="hardware-row" data-hardware="pan">
+    <text class="row-name" x="4" y="118.6">Pan-head screw</text>
+    <text class="row-note" x="4" y="123">Phillips; length below head</text>
+    <g class="label" data-hardware="pan" data-thread="M9" data-length="12" transform="translate(61 114)">
+      <title>Pan-head screw: M9 x 12 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-pan" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-phDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 12</text>
+    </g>
+    <g class="label" data-hardware="pan" data-thread="M9" data-length="16" transform="translate(101 114)">
+      <title>Pan-head screw: M9 x 16 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-pan" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-phDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 16</text>
+    </g>
+    <g class="label" data-hardware="pan" data-thread="M9" data-length="20" transform="translate(141 114)">
+      <title>Pan-head screw: M9 x 20 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-pan" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-phDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 20</text>
+    </g>
+    <g class="label" data-hardware="pan" data-thread="M9" data-length="25" transform="translate(181 114)">
+      <title>Pan-head screw: M9 x 25 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-pan" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-phDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 25</text>
+    </g>
+    <g class="label" data-hardware="pan" data-thread="M9" data-length="30" transform="translate(221 114)">
+      <title>Pan-head screw: M9 x 30 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-pan" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-phDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 30</text>
+    </g>
+    <g class="label" data-hardware="pan" data-thread="M9" data-length="35" transform="translate(261 114)">
+      <title>Pan-head screw: M9 x 35 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-pan" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-phDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 35</text>
+    </g>
+    <g class="label" data-hardware="pan" data-thread="M9" data-length="40" transform="translate(301 114)">
+      <title>Pan-head screw: M9 x 40 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-pan" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-phDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 40</text>
+    </g>
+    <g class="label" data-hardware="pan" data-thread="M9" data-length="45" transform="translate(341 114)">
+      <title>Pan-head screw: M9 x 45 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-pan" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-phDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 45</text>
+    </g>
+    <g class="label" data-hardware="pan" data-thread="M9" data-length="50" transform="translate(381 114)">
+      <title>Pan-head screw: M9 x 50 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-pan" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-phDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 50</text>
+    </g>
+    <g class="label" data-hardware="pan" data-thread="M9" data-length="60" transform="translate(421 114)">
+      <title>Pan-head screw: M9 x 60 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-pan" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-phDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 60</text>
+    </g>
+    <g class="label" data-hardware="pan" data-thread="M9" data-length="70" transform="translate(461 114)">
+      <title>Pan-head screw: M9 x 70 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-pan" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-phDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 70</text>
+    </g>
+    <g class="label" data-hardware="pan" data-thread="M9" data-length="80" transform="translate(501 114)">
+      <title>Pan-head screw: M9 x 80 mm</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-pan" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-phDrive" x="9" y="3" width="6" height="6"/>
+      <text class="label-text" x="16.5" y="6.25">M9 x 80</text>
+    </g>
+  </g>
+  <g class="hardware-row" data-hardware="nut">
+    <text class="row-name" x="4" y="132.6">Hex nut</text>
+    <text class="row-note" x="4" y="137">Standard hexagonal nut</text>
+    <g class="label" data-hardware="nut" data-thread="M9" transform="translate(61 128)">
+      <title>Hex nut: M9</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-nut" x="2" y="1.5" width="9" height="9"/>
+      <text class="label-text" x="13" y="6.25">M9</text>
+    </g>
+  </g>
+  <g class="hardware-row" data-hardware="nyloc">
+    <text class="row-name" x="4" y="146.6">Nyloc nut</text>
+    <text class="row-note" x="4" y="151">Nylon-insert locking nut</text>
+    <g class="label" data-hardware="nyloc" data-thread="M9" transform="translate(61 142)">
+      <title>Nyloc nut: M9</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-nyloc" x="2" y="1.5" width="9" height="9"/>
+      <text class="label-text" x="13" y="6.25">M9</text>
+    </g>
+  </g>
+  <g class="hardware-row" data-hardware="acorn">
+    <text class="row-name" x="4" y="160.6">Acorn / cap nut</text>
+    <text class="row-note" x="4" y="165">Domed closed end; covers bolt tip</text>
+    <g class="label" data-hardware="acorn" data-thread="M9" transform="translate(61 156)">
+      <title>Acorn / cap nut: M9</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-acorn" x="2" y="1.5" width="9" height="9"/>
+      <text class="label-text" x="13" y="6.25">M9</text>
+    </g>
+  </g>
+  <g class="hardware-row" data-hardware="wing">
+    <text class="row-name" x="4" y="174.6">Wing nut</text>
+    <text class="row-note" x="4" y="179">Hand-tightened winged nut</text>
+    <g class="label" data-hardware="wing" data-thread="M9" transform="translate(61 170)">
+      <title>Wing nut: M9</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-wing" x="2" y="1.5" width="9" height="9"/>
+      <text class="label-text" x="13" y="6.25">M9</text>
+    </g>
+  </g>
+  <g class="hardware-row" data-hardware="washer">
+    <text class="row-name" x="4" y="188.6">Flat washer</text>
+    <text class="row-note" x="4" y="193">Thread fit; not outside diameter</text>
+    <g class="label" data-hardware="washer" data-thread="M9" transform="translate(61 184)">
+      <title>Flat washer: M9</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-washer" x="2" y="1.5" width="9" height="9"/>
+      <text class="label-text" x="13" y="6.25">M9</text>
+    </g>
+  </g>
+  <g class="hardware-row" data-hardware="split">
+    <text class="row-name" x="4" y="202.6">Split lock washer</text>
+    <text class="row-note" x="4" y="207">Split-ring / spring washer</text>
+    <g class="label" data-hardware="split" data-thread="M9" transform="translate(61 198)">
+      <title>Split lock washer: M9</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-split" x="2" y="1.5" width="9" height="9"/>
+      <text class="label-text" x="13" y="6.25">M9</text>
+    </g>
+  </g>
+  <g class="hardware-row" data-hardware="serrated">
+    <text class="row-name" x="4" y="216.6">Serrated lock washer</text>
+    <text class="row-note" x="4" y="221">External-tooth / star washer</text>
+    <g class="label" data-hardware="serrated" data-thread="M9" transform="translate(61 212)">
+      <title>Serrated lock washer: M9</title>
+      <rect class="cut-border" width="38" height="12"/>
+      <use href="#icon-serrated" x="2" y="1.5" width="9" height="9"/>
+      <text class="label-text" x="13" y="6.25">M9</text>
+    </g>
+  </g>
+  <text class="footer" x="4" y="232">Suggested organizer sizes only; availability varies by hardware type. Verify your inventory. Icons are not to scale.</text>
+
+  <text class="footer" x="4" y="237">x = length in mm. Washers: nominal thread fit.</text>
+</svg>
