@@ -1,8 +1,8 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import assert from 'node:assert/strict';
 
 // Run with: node hardware-labels/generate.mjs
+// Hardware types, sizes, lengths and icon paths live in hardware.json; it is validated on every run.
 const outputDirectory = fileURLToPath(new URL('.', import.meta.url));
 const labelWidth = 38;
 const labelHeight = 12;
@@ -10,17 +10,6 @@ const gap = 2;
 const gridX = 61;
 const gridY = 30;
 
-const sizes = [
-  { thread: 'M2.5', lengths: [3, 4, 5, 6, 8, 10, 12, 16, 20], wood: [10, 12, 16, 20, 25, 30] },
-  { thread: 'M3', lengths: [4, 5, 6, 8, 10, 12, 16, 20, 25, 30], wood: [12, 16, 20, 25, 30, 35, 40] },
-  { thread: 'M4', lengths: [6, 8, 10, 12, 16, 20, 25, 30, 35, 40], wood: [16, 20, 25, 30, 35, 40, 45, 50, 60] },
-  { thread: 'M5', lengths: [8, 10, 12, 16, 20, 25, 30, 35, 40, 45, 50], wood: [20, 25, 30, 35, 40, 45, 50, 60, 70, 80], carriage: [12, 16, 20, 25, 30, 35, 40, 50] },
-  { thread: 'M6', lengths: [10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 60], wood: [25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120], carriage: [16, 20, 25, 30, 35, 40, 50, 60] },
-  { thread: 'M7', lengths: [10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 60], carriage: [16, 20, 25, 30, 35, 40, 50, 60] },
-  { thread: 'M8', lengths: [12, 16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80], wood: [40, 50, 60, 70, 80, 90, 100, 120, 140, 160], carriage: [20, 25, 30, 35, 40, 50, 60, 70, 80] },
-  { thread: 'M9', lengths: [12, 16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80], carriage: [20, 25, 30, 35, 40, 50, 60, 70, 80] },
-  { thread: 'M10', lengths: [16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100], carriage: [25, 30, 35, 40, 50, 60, 70, 80, 90, 100] },
-];
 
 const shank = '<path d="M10 10H18V25L16 27H12L10 25Z"/><path d="M10 15L18 13M10 19L18 17M10 23L18 21" fill="none" stroke="white" stroke-width="1.6"/>';
 const hexagon = '<path d="M7 3H21L27 14L21 25H7L1 14Z"/>';
@@ -49,76 +38,159 @@ const icons = {
   serrated: '<path d="M14 0L17 4L21 2L22 7L27 7L25 12L28 15L24 18L25 23L20 23L18 28L14 25L10 28L8 23L3 23L4 18L0 15L3 12L1 7L6 7L7 2L11 4Z"/><circle cx="14" cy="14" r="6" fill="white"/>',
 };
 
-// Edit this list to remove hardware families or adjust the explanatory row notes.
-const rows = [
-  { icon: 'socket', drive: 'hexDrive', name: 'Socket-head cap screw', file: 'socket_head_cap_screw', note: 'Hex socket; length below head', kind: 'lengths' },
-  { icon: 'button', drive: 'hexDrive', name: 'Button-head screw', file: 'button_head_screw', note: 'Hex socket; length below head', kind: 'lengths' },
-  { icon: 'wideHead', drive: 'hexDrive', name: 'Low-profile wide-head screw', file: 'low_profile_wide_head_screw', note: 'Hex socket; thin head; length below head', kind: 'lengths' },
-  { icon: 'countersunk', drive: 'hexDrive', name: 'Countersunk screw', file: 'countersunk_screw', note: 'Hex socket; length includes head', kind: 'lengths' },
-  { id: 'woodPH', icon: 'woodCountersunk', drive: 'phDrive', name: 'Wood screw: PH countersunk', file: 'wood_screw_ph_countersunk', note: 'Phillips; pointed tip; length includes head', kind: 'wood' },
-  { id: 'woodPZ', icon: 'woodCountersunk', drive: 'pzDrive', name: 'Wood screw: PZ countersunk', file: 'wood_screw_pz_countersunk', note: 'Pozidriv; pointed tip; length includes head', kind: 'wood' },
-  { icon: 'bolt', drive: 'externalHex', name: 'Hex-head bolt', file: 'hex_head_bolt', note: 'External hex; length below head', kind: 'bolts' },
-  { id: 'carriage', icon: 'carriage', drive: 'carriageHead', name: 'Carriage / coach bolt', file: 'carriage_bolt', note: 'Round head; square neck; length below head', kind: 'carriage' },
-  { icon: 'pan', drive: 'phDrive', name: 'Pan-head screw', file: 'pan_head_screw', note: 'Phillips; length below head', kind: 'lengths' },
-  { icon: 'nut', name: 'Hex nut', file: 'hex_nut', note: 'Standard hexagonal nut', kind: 'thread' },
-  { icon: 'nyloc', name: 'Nyloc nut', file: 'nyloc_nut', note: 'Nylon-insert locking nut', kind: 'thread' },
-  { icon: 'acorn', name: 'Acorn / cap nut', file: 'acorn_nut', note: 'Domed closed end; covers bolt tip', kind: 'thread' },
-  { icon: 'wing', name: 'Wing nut', file: 'wing_nut', note: 'Hand-tightened winged nut', kind: 'thread' },
-  { icon: 'washer', name: 'Flat washer', file: 'flat_washer', note: 'Thread fit; not outside diameter', kind: 'thread' },
-  { icon: 'split', name: 'Split lock washer', file: 'split_lock_washer', note: 'Split-ring / spring washer', kind: 'thread' },
-  { icon: 'serrated', name: 'Serrated lock washer', file: 'serrated_lock_washer', note: 'External-tooth / star washer', kind: 'thread' },
-];
+
+const SIZING = new Set(['thread', 'thread-length', 'diameter-length']);
+const ENTRY_KEYS = ['id', 'name', 'note', 'icon', 'glyphs', 'sizing', 'sizes'];
+const metricPattern = /^M\d+(\.\d+)?$/;
+const diameterPattern = /^\d+(\.\d+)?$/;
+const sizeNumber = key => Number(key.replace(/^M/, ''));
+
+// Validates hardware.json and returns every problem found, so one run reports them all.
+function validateHardware(data) {
+  const errors = [];
+  const fail = (where, message) => errors.push(`${where}: ${message}`);
+  const isAscending = values => values.every((value, index) => index === 0 || value > values[index - 1]);
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return ['root: must be an object'];
+  const extraRootKeys = Object.keys(data).filter(key => !['units', 'hardware'].includes(key));
+  if (extraRootKeys.length) fail('root', `unknown keys ${extraRootKeys.join(', ')}`);
+  if (data.units !== 'mm') fail('units', 'must be "mm"');
+  if (!Array.isArray(data.hardware) || data.hardware.length === 0) return [...errors, 'hardware: must be a non-empty array'];
+
+  const ids = new Set();
+  const names = new Set();
+  const metricSizes = new Set();
+  data.hardware.forEach((entry, index) => {
+    const where = `hardware[${index}]${typeof entry?.id === 'string' ? ` (${entry.id})` : ''}`;
+    if (!entry || typeof entry !== 'object') return fail(where, 'must be an object');
+    const missing = ENTRY_KEYS.filter(key => !(key in entry));
+    const unknown = Object.keys(entry).filter(key => !ENTRY_KEYS.includes(key));
+    if (missing.length) fail(where, `missing ${missing.join(', ')}`);
+    if (unknown.length) fail(where, `unknown keys ${unknown.join(', ')}`);
+    if (typeof entry.id !== 'string' || !/^[a-z0-9]+(_[a-z0-9]+)*$/.test(entry.id)) fail(where, 'id must be snake_case');
+    else if (ids.has(entry.id)) fail(where, 'duplicate id');
+    else ids.add(entry.id);
+    for (const key of ['name', 'note']) {
+      if (typeof entry[key] !== 'string' || !entry[key].trim()) fail(where, `${key} must be a non-empty string`);
+    }
+    if (names.has(entry.name)) fail(where, 'duplicate name');
+    names.add(entry.name);
+    if (entry.icon !== `icons/${entry.id}.svg`) fail(where, `icon must be "icons/${entry.id}.svg"`);
+    if (!SIZING.has(entry.sizing)) fail(where, `sizing must be one of ${[...SIZING].join(', ')}`);
+    const glyphCount = entry.sizing === 'thread' ? 1 : 2;
+    if (!Array.isArray(entry.glyphs) || entry.glyphs.length !== glyphCount) {
+      fail(where, `glyphs must list ${glyphCount} glyph${glyphCount > 1 ? 's (profile, head/drive)' : ''}`);
+    } else {
+      for (const glyph of entry.glyphs) if (!Object.hasOwn(icons, glyph)) fail(where, `unknown glyph "${glyph}"`);
+    }
+
+    if (entry.sizing === 'thread') {
+      if (!Array.isArray(entry.sizes) || entry.sizes.length === 0) return fail(where, 'sizes must be a non-empty array of thread sizes');
+      const validSizes = entry.sizes.filter(size => typeof size === 'string' && metricPattern.test(size));
+      for (const size of entry.sizes) {
+        if (!validSizes.includes(size)) fail(where, `${JSON.stringify(size)} is not a thread size like "M3"`);
+      }
+      validSizes.forEach(size => metricSizes.add(size));
+      if (new Set(entry.sizes).size !== entry.sizes.length) fail(where, 'sizes has duplicates');
+      else if (validSizes.length === entry.sizes.length && !isAscending(validSizes.map(sizeNumber))) fail(where, 'sizes must be in ascending order');
+      return;
+    }
+    if (!entry.sizes || typeof entry.sizes !== 'object' || Array.isArray(entry.sizes) || !Object.keys(entry.sizes).length) {
+      return fail(where, 'sizes must be a non-empty object of size -> lengths');
+    }
+    const keyPattern = entry.sizing === 'thread-length' ? metricPattern : diameterPattern;
+    const keys = Object.keys(entry.sizes);
+    for (const key of keys) {
+      if (!keyPattern.test(key)) fail(where, `"${key}" must look like ${entry.sizing === 'thread-length' ? 'M3' : '3 (wood diameter, no M)'}`);
+      else if (entry.sizing === 'thread-length') metricSizes.add(key);
+      const lengths = entry.sizes[key];
+      if (!Array.isArray(lengths) || lengths.length === 0) fail(`${where} ${key}`, 'must be a non-empty array of lengths');
+      else if (!lengths.every(length => Number.isFinite(length) && length > 0)) fail(`${where} ${key}`, 'lengths must be positive numbers');
+      else if (!isAscending(lengths)) fail(`${where} ${key}`, 'lengths must be strictly ascending with no duplicates');
+    }
+  });
+  for (const entry of data.hardware) {
+    if (entry?.sizing !== 'diameter-length' || !entry.sizes || typeof entry.sizes !== 'object') continue;
+    for (const key of Object.keys(entry.sizes)) {
+      if (diameterPattern.test(key) && !metricSizes.has(`M${key}`)) fail(`${entry.id} ${key}`, `no M${key} sheet exists to hold this wood diameter`);
+    }
+  }
+  return errors;
+}
+
+const hardwareFile = new URL('hardware.json', import.meta.url);
+let hardware;
+try {
+  hardware = JSON.parse(await readFile(hardwareFile, 'utf8'));
+} catch (error) {
+  console.error(`hardware.json could not be read: ${error.message}`);
+  process.exit(1);
+}
+const problems = validateHardware(hardware);
+if (problems.length) {
+  console.error(`hardware.json is invalid:\n  - ${problems.join('\n  - ')}`);
+  process.exit(1);
+}
+
+function sheetRows(thread) {
+  return hardware.hardware.flatMap(entry => {
+    if (entry.sizing === 'thread') return entry.sizes.includes(thread) ? [{ entry, designation: thread, lengths: [null] }] : [];
+    const designation = entry.sizing === 'diameter-length' ? thread.slice(1) : thread;
+    const lengths = entry.sizes[designation];
+    return lengths ? [{ entry, designation, lengths }] : [];
+  });
+}
+
+const threads = [...new Set(hardware.hardware.flatMap(entry =>
+  entry.sizing === 'thread' ? entry.sizes : entry.sizing === 'thread-length' ? Object.keys(entry.sizes) : [],
+))].sort((a, b) => sizeNumber(a) - sizeNumber(b));
 
 function escapeXML(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 }
 
-function makeSheet(size) {
-  const sheetRows = rows.filter(row => (row.kind !== 'wood' || size.wood) && (row.kind !== 'carriage' || size.carriage));
-  const columns = Math.max(size.lengths.length, size.wood?.length ?? 0, size.carriage?.length ?? 0);
+function makeSheet(thread) {
+  const sheet = sheetRows(thread);
+  const size = {
+    thread,
+    wood: sheet.some(({ entry }) => entry.sizing === 'diameter-length'),
+    carriage: sheet.some(({ entry }) => entry.glyphs[0] === 'carriage'),
+  };
+  const columns = Math.max(...sheet.map(({ lengths }) => lengths.length));
   const width = gridX + columns * (labelWidth + gap) - gap + 4;
-  const height = gridY + sheetRows.length * (labelHeight + gap) - gap + 16;
+  const height = gridY + sheet.length * (labelHeight + gap) - gap + 16;
   let labelCount = 0;
-  const content = sheetRows.map((row, rowIndex) => {
+  const content = sheet.map(({ entry, designation, lengths }, rowIndex) => {
     const y = gridY + rowIndex * (labelHeight + gap);
-    const lengths = row.kind === 'thread' ? [null]
-      : row.kind === 'bolts'
-        ? size.lengths.filter(length => length >= Math.max(6, 2 * Number(size.thread.slice(1))))
-        : size[row.kind];
-    const designation = row.kind === 'wood' ? size.thread.slice(1) : size.thread;
-    assert.ok(icons[row.icon]);
-    assert.ok(!row.drive || icons[row.drive]);
-    assert.ok(Array.isArray(lengths) && lengths.length > 0);
-    assert.ok(lengths.length <= columns);
+    const [profile, drive] = entry.glyphs;
     const labels = lengths.map((length, column) => {
       const x = gridX + column * (labelWidth + gap);
       const text = length === null ? designation : `${designation} x ${length}`;
-      const iconMarkup = row.drive
-        ? row.id === 'carriage'
-          ? `<use href="#icon-${row.icon}" x="1" y="1.5" width="8.5" height="9"/>
-      <use href="#icon-${row.drive}" x="10" y="3.25" width="5.5" height="5.5"/>`
-          : `<use href="#icon-${row.icon}" x="1.5" y="2.5" width="7" height="7"/>
-      <use href="#icon-${row.drive}" x="9" y="3" width="6" height="6"/>`
-        : `<use href="#icon-${row.icon}" x="2" y="1.5" width="9" height="9"/>`;
+      const iconMarkup = drive
+        ? profile === 'carriage'
+          ? `<use href="#icon-${profile}" x="1" y="1.5" width="8.5" height="9"/>
+      <use href="#icon-${drive}" x="10" y="3.25" width="5.5" height="5.5"/>`
+          : `<use href="#icon-${profile}" x="1.5" y="2.5" width="7" height="7"/>
+      <use href="#icon-${drive}" x="9" y="3" width="6" height="6"/>`
+        : `<use href="#icon-${profile}" x="2" y="1.5" width="9" height="9"/>`;
       labelCount += 1;
-      return `    <g class="label" data-hardware="${row.id ?? row.icon}" ${row.kind === 'wood' ? `data-diameter="${designation}"` : `data-thread="${designation}"`}${length === null ? '' : ` data-length="${length}"`} transform="translate(${x} ${y})">
-      <title>${escapeXML(`${row.name}: ${text}${length === null ? '' : ' mm'}`)}</title>
+      return `    <g class="label" data-hardware="${entry.id}" ${entry.sizing === 'diameter-length' ? `data-diameter="${designation}"` : `data-thread="${designation}"`}${length === null ? '' : ` data-length="${length}"`} transform="translate(${x} ${y})">
+      <title>${escapeXML(`${entry.name}: ${text}${length === null ? '' : ' mm'}`)}</title>
       <rect class="cut-border" width="${labelWidth}" height="${labelHeight}"/>
       ${iconMarkup}
-      <text class="label-text" x="${row.drive ? 16.5 : 13}" y="6.25">${escapeXML(text)}</text>
+      <text class="label-text" x="${drive ? 16.5 : 13}" y="6.25">${escapeXML(text)}</text>
     </g>`;
     }).join('\n');
-    return `  <g class="hardware-row" data-hardware="${row.id ?? row.icon}">
-    <text class="row-name" x="4" y="${y + 4.6}">${escapeXML(row.name)}</text>
-    <text class="row-note" x="4" y="${y + 9}">${escapeXML(row.note)}</text>
+    return `  <g class="hardware-row" data-hardware="${entry.id}">
+    <text class="row-name" x="4" y="${y + 4.6}">${escapeXML(entry.name)}</text>
+    <text class="row-note" x="4" y="${y + 9}">${escapeXML(entry.note)}</text>
 ${labels}
   </g>`;
   }).join('\n');
 
-  return { labelCount, rowCount: sheetRows.length, svg: `<?xml version="1.0" encoding="UTF-8"?>
+  return { labelCount, rowCount: sheet.length, svg: `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${width}mm" height="${height}mm" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="sheet-title sheet-description">
   <title id="sheet-title">${size.thread} hardware${size.wood ? ` and ${size.thread.slice(1)} mm wood screw` : ''}${size.carriage ? ' and carriage bolt' : ''} organizer labels</title>
-  <desc id="sheet-description">${sheetRows.length} named hardware rows. Each removable label is 38 by 12 mm with 2 mm gaps. Screws and bolts pair a profile with a head/drive view; nuts and washers use one icon. Labels contain icons and editable sizing text only. Black on white. Suggested lengths in millimeters, not a certified availability catalog. Icons identify types and are not dimensionally scaled. M denotes machine thread; wood screws use diameter x length without M. Carriage-bolt length is measured below the head. Nuts and washers use nominal thread size.</desc>
+  <desc id="sheet-description">${sheet.length} named hardware rows. Each removable label is 38 by 12 mm with 2 mm gaps. Screws and bolts pair a profile with a head/drive view; nuts and washers use one icon. Labels contain icons and editable sizing text only. Black on white. Suggested lengths in millimeters, not a certified availability catalog. Icons identify types and are not dimensionally scaled. M denotes machine thread; wood screws use diameter x length without M. Carriage-bolt length is measured below the head. Nuts and washers use nominal thread size.</desc>
   <defs>
     <style>
       text { font-family: Arial, Helvetica, sans-serif; fill: #000; }
@@ -145,32 +217,30 @@ ${size.wood ? `  <text class="footer" x="4" y="${height - 7}">M = machine thread
 ` };
 }
 
-function makeIcon(row) {
-  const width = row.drive ? 58 : 28;
-  const body = row.drive
-    ? `  <g>${icons[row.icon]}</g>
-  <g transform="translate(29 2) scale(${24 / 28})">${icons[row.drive]}</g>`
-    : `  <g>${icons[row.icon]}</g>`;
+function makeIcon(entry) {
+  const [profile, drive] = entry.glyphs;
+  const width = drive ? 58 : 28;
+  const body = drive
+    ? `  <g>${icons[profile]}</g>
+  <g transform="translate(29 2) scale(${24 / 28})">${icons[drive]}</g>`
+    : `  <g>${icons[profile]}</g>`;
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="28" viewBox="0 0 ${width} 28" role="img">
-  <title>${escapeXML(row.name)}</title>
+  <title>${escapeXML(entry.name)}</title>
 ${body}
 </svg>
 `;
 }
 
 await mkdir(outputDirectory, { recursive: true });
-const iconDirectory = new URL('icons/', import.meta.url);
-await mkdir(iconDirectory, { recursive: true });
-assert.equal(new Set(rows.map(row => row.file)).size, rows.length);
-for (const row of rows) {
-  assert.match(row.file, /^[a-z0-9]+(_[a-z0-9]+)*$/);
-  await writeFile(new URL(`${row.file}.svg`, iconDirectory), makeIcon(row));
+await mkdir(new URL('icons/', import.meta.url), { recursive: true });
+for (const entry of hardware.hardware) {
+  await writeFile(new URL(entry.icon, import.meta.url), makeIcon(entry));
 }
-console.log(`icons/: ${rows.length} icon files`);
-for (const size of sizes) {
-  const { svg, labelCount, rowCount } = makeSheet(size);
-  const filename = `hardware-labels-${size.thread.toLowerCase().replace('.', '-')}.svg`;
+console.log(`icons/: ${hardware.hardware.length} icon files`);
+for (const thread of threads) {
+  const { svg, labelCount, rowCount } = makeSheet(thread);
+  const filename = `hardware-labels-${thread.toLowerCase().replace('.', '-')}.svg`;
   await writeFile(new URL(filename, import.meta.url), svg);
   console.log(`${filename}: ${rowCount} hardware rows, ${labelCount} labels`);
 }
