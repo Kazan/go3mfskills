@@ -1,0 +1,79 @@
+---
+name: solidcraft-hardware-label
+description: Adds a 42 x 14 x 1 mm organizer label for screws, bolts, nuts or washers to the active SolidCraft design — hardware icon from the hardware-icons MCP server on the left, size text on the right, flush two-colour inlays, 0.4 mm edge fillets, one component per label laid out on a growing square grid. Use when asked to make, add or batch hardware labels, bin/drawer tags or fastener labels in SolidCraft, e.g. "M6 hex-head bolt 85/65" or "label for M4 nyloc nuts".
+---
+
+# SolidCraft hardware label
+
+Needs two MCP servers: **solidcraft** and **hardware-icons**. Load their tools
+with tool search first. Always work in the **active** SolidCraft design; never
+start a new design or open a file unless the user says so.
+
+## Label spec (fixed unless the user overrides it)
+
+| Item | Value |
+|---|---|
+| Blank | 42 x 14 x 1 mm, centred on the component origin, Z 0..1 |
+| Edges | all 12 outer edges filleted 0.4 mm |
+| Icon + text | flush inlays: 0.6 mm pockets in the base (3 layers at 0.2 mm), filled by separate bodies (top at Z 1) |
+| Colours | base body `#f3f0e7`, component (so every inlay) `#202020` |
+| Icon zone | X -18 .. -5.5 (3 mm from the left edge), fit inside 12.5 x 8 mm, centred at (-11.75, 0) |
+| Text zone | anchored at (-4.5, 0), left / middle, ends by X 19; Arial bold, cap height 3.5 mm (down to 2.5 to fit) |
+| Text | `<thread> <lengths joined by />`, e.g. `M6 85/65`; nuts/washers: `M6` |
+| Grid pitch | 46 mm in X, 18 mm in Y (4 mm gaps) |
+
+Document parameters `LabelWidth`, `LabelHeight`, `LabelThickness`,
+`BorderFillet`, `InlayDepth` drive these; add any that are missing.
+
+## Workflow
+
+Copy this checklist and tick it off:
+
+```
+- [ ] 1. Parse the request; ask if anything below is unclear
+- [ ] 2. Resolve icon(s) with hardware-icons
+- [ ] 3. Read the active design: parameters, existing labels, next number and slot
+- [ ] 4. Build the label in a new component (REFERENCE.md recipe)
+- [ ] 5. Move the occurrence to its grid slot, ground it
+- [ ] 6. Verify, screenshot, save
+```
+
+1. **Parse.** Extract hardware type, thread (`M6`) or wood-screw diameter, and
+   lengths. Several labels in one request: build them one at a time, in order.
+2. **Icons.** `search_icons` with `category`, `head`, `drive`, `thread`/`diameter_mm`;
+   then `get_icon` for the SVG. One icon id per hardware type; an SVG may hold
+   several views (the hex bolt has side view + hex) — insert it whole.
+3. **Design state.** `document.list` (act on `active_document_id`),
+   `inspect_design {timeline: "summary", sketches: false, bodies: "names"}`,
+   `component.list`. Labels are components named `Label NN - ...`. Next `NN` is
+   the highest existing number + 1 (zero-padded to 2). Slot: see [Grid](#grid).
+4. **Build** with one `batch` per stage, exactly as in
+   [REFERENCE.md](REFERENCE.md). Build at the origin first, move last.
+5. **Place** with `occurrence.move` `to_matrix`, then `occurrence.ground`.
+6. **Verify** (REFERENCE.md checks), take a `top` screenshot of the new label
+   and show it, then `save` with no path when the design has a file. Report the
+   label text, icon id, component name and slot.
+
+## Ask for clarification (ask_user) when
+
+- the hardware type is ambiguous (e.g. "M5 screw": socket, button, countersunk,
+  pan?) or `search_icons` returns several or no matches;
+- the thread/diameter is not in the icon's `sizes` (lengths not listed by
+  `list_combinations` are fine: they are suggestions, not inventory);
+- the text will not fit the text zone even at 2.5 mm cap height;
+- the active design has bodies outside `Label NN` components, or labels built
+  to a different spec: confirm before mixing;
+- no SolidCraft design is open.
+
+Do not ask about anything the spec table already answers.
+
+## Grid
+
+Slots fill a growing square so existing labels never move. For slot index
+`n` (0-based): `k = floor(sqrt(n))`, `r = n - k*k`;
+if `r <= k` then `(col, row) = (k, r)` else `(col, row) = (r - k - 1, k)`.
+Position: `x = col * 46`, `y = -row * 18`, `z = 0`.
+Use the lowest `n` whose position no existing label occurrence occupies
+(compare occurrence transforms from `component.list`).
+
+Order: (0,0) (1,0) (1,1) (0,1) (2,0) (2,1) (2,2) (0,2) (1,2) (3,0) ...

@@ -9,9 +9,17 @@ Studio's 3MF code.
 
 ## Contents
 
-The plugin ships one skill, [go-3mf](skills/go-3mf/SKILL.md). Its
-`SKILL.md` sends the agent to a task guide (read, edit, write or validate)
-and lists the supporting references:
+The plugin ships two skills:
+
+- [go-3mf](skills/go-3mf/SKILL.md): 3MF in Go (below).
+- [solidcraft-hardware-label](skills/solidcraft-hardware-label/SKILL.md):
+  adds a 42 x 14 x 1 mm hardware organizer label (icon from the
+  `hardware-icons` MCP server, flush two-colour inlays) to the active
+  SolidCraft design, one component per label on a growing square grid.
+  Needs the `solidcraft` and `hardware-icons` MCP servers.
+
+The go-3mf `SKILL.md` sends the agent to a task guide (read, edit, write or
+validate) and lists the supporting references:
 
 ```text
 three-mf-go-skills/            plugin root
@@ -21,6 +29,9 @@ three-mf-go-skills/            plugin root
     references/                read/edit/write/validate guides + 9 references
                                (project-analysis.md: stlTexturizer analysis)
     scripts/                   Go module example.com/threemf + cmd/inspect3mf
+  skills/solidcraft-hardware-label/
+    SKILL.md                   label spec, workflow, when to ask, grid layout
+    REFERENCE.md               verified SolidCraft command recipe and checks
 ```
 
 This follows the [Agent Skills layout](https://agentskills.io/specification):
