@@ -16,7 +16,7 @@ Add only the parameters missing from `inspect_design` `params`:
 [
  {"command":"parameters.add","params":{"name":"LabelWidth","expression":"42 mm","unit":"mm"}},
  {"command":"parameters.add","params":{"name":"LabelHeight","expression":"14 mm","unit":"mm"}},
- {"command":"parameters.add","params":{"name":"LabelThickness","expression":"1 mm","unit":"mm"}},
+ {"command":"parameters.add","params":{"name":"LabelThickness","expression":"0.92 mm","unit":"mm"}},
  {"command":"parameters.add","params":{"name":"BorderFillet","expression":"0.4 mm","unit":"mm"}},
  {"command":"parameters.add","params":{"name":"InlayDepth","expression":"0.6 mm","unit":"mm"}},
  {"command":"component.create","params":{"name":"COMP","activate":true,"grounded":false}},
@@ -24,12 +24,17 @@ Add only the parameters missing from `inspect_design` `params`:
    "corner":["-LabelWidth / 2","-LabelHeight / 2",0],"operation":"new",
    "name":"Label NN blank","body_name":"Label NN - Base"}},
  {"command":"solid.fillet","params":{"body":"Label NN - Base","radius":"BorderFillet","edges":[
-   [0,-7,0],[0,7,0],[0,-7,1],[0,7,1],[-21,0,0],[21,0,0],[-21,0,1],[21,0,1],
-   [-21,-7,0.5],[21,-7,0.5],[-21,7,0.5],[21,7,0.5]]}}
+   [0,-7,0],[0,7,0],[0,-7,0.92],[0,7,0.92],[-21,0,0],[21,0,0],[-21,0,0.92],[21,0,0.92],
+   [-21,-7,0.46],[21,-7,0.46],[-21,7,0.46],[21,7,0.46]]}}
 ]
 ```
 
-Filleted blank volume: **580.257 mm³**.
+Filleted blank volume: **533.228 mm³** at the default dimensions.
+
+For an approved update of existing labels, change the shared `LabelThickness`
+parameter to `0.92 mm`; retain `InlayDepth = 0.6 mm`. The sketch offsets,
+extrusions, fillets and pockets follow these parameters. Verify every label
+and update its metadata before saving; do not silently mix thicknesses.
 
 ## Stage 2: icon inlay
 
@@ -99,10 +104,15 @@ In `component.list`, an occurrence's translation is the **last row** of
 
 ## Checks (all must hold)
 
-- The new label's bodies span X `X-21 .. X+21`, Y `Y-7 .. Y+7`, Z `0 .. 1`.
-- The new label's bodies sum to **580.257 mm³** (±0.2 %). More means the text
+- The new label's bodies span X `X-21 .. X+21`, Y `Y-7 .. Y+7`, Z `0 .. 0.92`.
+- The new label's bodies sum to **533.228 mm³** (±0.2 %). More means the text
   or icon spills past the blank; less means an inlay is missing.
-- Every inlay body has Z `0.4 .. 1.0` (flush).
+- Every inlay body has Z `0.32 .. 0.92` (flush).
 - `inspect_design {timeline: "summary"}` reports no feature errors.
 - A top screenshot shows the icon left and the text right, both inside the
   border, not touching the 0.4 mm fillet.
+- With the default print profile, Bambu Studio's sliced preview must show
+  seven layers with final Z **0.92 mm**, never 1 mm or higher. Check the
+  actual first-layer and subsequent-layer heights; do not assume a slicer
+  always rounds a model's thickness down. If slicing was not performed,
+  report CAD verification separately from the expected sliced height.

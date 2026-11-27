@@ -1,6 +1,6 @@
 ---
 name: solidcraft-hardware-label
-description: Adds a 42 x 14 x 1 mm organizer label for screws, bolts, nuts or washers to the active SolidCraft design — hardware icon from the hardware-icons MCP server on the left, size text on the right, flush two-colour inlays, 0.4 mm edge fillets, one component per label laid out on a growing square grid. Use when asked to make, add or batch hardware labels, bin/drawer tags or fastener labels in SolidCraft, e.g. "M6 hex-head bolt 85/65" or "label for M4 nyloc nuts".
+description: Adds a 42 x 14 x 0.92 mm organizer label for screws, bolts, nuts or washers to the active SolidCraft design — hardware icon from the hardware-icons MCP server on the left, size text on the right, flush two-colour inlays, 0.4 mm edge fillets, one component per label laid out on a growing square grid. Use when asked to make, add or batch hardware labels, bin/drawer tags or fastener labels in SolidCraft, e.g. "M6 hex-head bolt 85/65" or "label for M4 nyloc nuts".
 ---
 
 # SolidCraft hardware label
@@ -13,9 +13,9 @@ start a new design or open a file unless the user says so.
 
 | Item | Value |
 |---|---|
-| Blank | 42 x 14 x 1 mm, centred on the component origin, Z 0..1 |
+| Blank | 42 x 14 x 0.92 mm, centred on the component origin, Z 0..0.92 |
 | Edges | all 12 outer edges filleted 0.4 mm |
-| Icon + text | flush inlays: 0.6 mm pockets in the base (3 layers at 0.2 mm), filled by separate bodies (top at Z 1) |
+| Icon + text | flush inlays: 0.6 mm pockets (5 layers at 0.12 mm), filled by separate bodies, Z 0.32..0.92 |
 | Colours | base body `#f3f0e7`, component (so every inlay) `#202020` |
 | Icon zone | X -18 .. -5.5 (3 mm from the left edge), fit inside 12.5 x 8 mm, centred at (-11.75, 0) |
 | Text zone | anchored at (-4.5, 0), left / middle, ends by X 19; Arial bold, cap height 3.5 mm (down to 2.5 to fit) |
@@ -24,6 +24,16 @@ start a new design or open a file unless the user says so.
 
 Document parameters `LabelWidth`, `LabelHeight`, `LabelThickness`,
 `BorderFillet`, `InlayDepth` drive these; add any that are missing.
+
+## Print profile
+
+Default: Bambu Studio, first layer **0.20 mm**, subsequent layers **0.12 mm**,
+flat on Z 0, no raft or variable layer heights. Seven layers total:
+`0.20 + 6 * 0.12 = 0.92 mm`; two base layers, then five inlay layers.
+For another profile, confirm both heights and choose `first + n * layer`
+near 0.9 mm but strictly below 1 mm (prefer the lower value on a tie).
+Verify the final layer Z in the slicer preview; CAD checks alone do not
+verify the sliced height or guarantee physical printing tolerances.
 
 ## Workflow
 

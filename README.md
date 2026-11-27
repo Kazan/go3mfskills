@@ -13,10 +13,12 @@ The plugin ships two skills:
 
 - [go-3mf](skills/go-3mf/SKILL.md): 3MF in Go (below).
 - [solidcraft-hardware-label](skills/solidcraft-hardware-label/SKILL.md):
-  adds a 42 x 14 x 1 mm hardware organizer label (icon from the
+  adds a 42 x 14 x 0.92 mm hardware organizer label (icon from the
   `hardware-icons` MCP server, flush two-colour inlays) to the active
   SolidCraft design, one component per label on a growing square grid.
   Needs the `solidcraft` and `hardware-icons` MCP servers.
+  The default thickness aligns with a 0.20 mm first layer followed by six
+  0.12 mm layers, keeping the nominal sliced height below 1 mm.
 
 The go-3mf `SKILL.md` sends the agent to a task guide (read, edit, write or
 validate) and lists the supporting references:
