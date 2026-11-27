@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 import { sizeNumber, validateHardware } from '../../catalog.mjs';
 
-export type Category = 'screw' | 'bolt' | 'nut' | 'washer';
+export type Category = 'screw' | 'bolt' | 'insert' | 'nut' | 'washer';
 export type Sizing = 'thread' | 'thread-length' | 'diameter-length';
 /** Machine threads (`M5`) and wood-screw diameters (`5`) are separate size systems. */
 export type SizeSystem = 'metric_thread' | 'wood_diameter';

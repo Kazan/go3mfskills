@@ -67,12 +67,12 @@ python3 -m venv .venv
 | `id` | snake_case, unique. Also the icon filename. |
 | `name` | Row name printed beside the labels on the sheet (not on the label itself). Must be unique. |
 | `note` | Short description under the row name. |
-| `category` | `screw`, `bolt`, `nut` or `washer`. Nuts and washers must use `thread` sizing; screws and bolts can't. |
-| `head` | Screws and bolts only, and required for them: `socket`, `button`, `low_profile`, `countersunk`, `pan`, `hex` or `round`. |
-| `drive` | Screws and bolts only, and required for them: `hex_socket`, `phillips`, `pozidriv`, `external_hex` or `none`. |
+| `category` | `screw`, `bolt`, `insert`, `nut` or `washer`. Nuts and washers must use `thread` sizing; screws and bolts can't; inserts must use `thread-length` (inner machine thread x overall length). |
+| `head` | Screws, bolts and inserts only, and required for them: `socket`, `button`, `low_profile`, `countersunk`, `pan`, `hex`, `round` or `flanged`. |
+| `drive` | Screws, bolts and inserts only, and required for them: `hex_socket`, `phillips`, `pozidriv`, `external_hex` or `none`. |
 | `aliases` | Optional. Other names people search for, such as `"Allen screw"` or `"coach bolt"`. Not empty, and unique ignoring case. |
 | `icon` | Must be exactly `icons/<id>.svg`. |
-| `glyphs` | Names of drawings in the `icons` object in `generate.mjs`. Two for screws and bolts (`[profile, head/drive]`), one for nuts and washers. |
+| `glyphs` | Names of drawings in the `icons` object in `generate.mjs`. Two for screws, bolts and inserts (`[profile, head/drive or end view]`), one for nuts and washers. |
 | `sizing` | How sizes are written; see below. |
 | `sizes` | Shape depends on `sizing`. |
 
@@ -85,7 +85,7 @@ allow a new head or drive value, add it to `HEADS` or `DRIVES` in
 
 | `sizing` | Used for | `sizes` shape | Label text |
 |---|---|---|---|
-| `thread-length` | Machine screws and bolts | `{ "M3": [lengths…], … }` | `M3 x 10` |
+| `thread-length` | Machine screws, bolts and threaded inserts | `{ "M3": [lengths…], … }` | `M3 x 10` |
 | `diameter-length` | Wood screws | `{ "4": [lengths…], … }` (diameter, no `M`) | `4 x 30` |
 | `thread` | Nuts and washers | `["M3", "M4", …]` | `M3` |
 
@@ -116,7 +116,7 @@ and stops without writing any files. It catches:
 - lengths that aren't positive numbers in strictly ascending order
 - a wood diameter with no matching M sheet
 - a missing or unknown `category`; `head` or `drive` missing or unknown on a
-  screw or bolt, or present on a nut or washer; sizing that doesn't suit the
+  screw, bolt or insert, or present on a nut or washer; sizing that doesn't suit the
   category; empty or duplicate `aliases`
 
 ## Common tasks
@@ -130,7 +130,7 @@ Adding a new thread size, for example `"M12"`, to any entry creates a new
 ### Add a hardware type that can reuse existing drawings
 
 Add an entry to `hardware.json` that uses existing `glyphs`, with its
-`category` (and `head` and `drive` for screws and bolts), then regenerate.
+`category` (and `head` and `drive` for screws, bolts and inserts), then regenerate.
 The icon file is created automatically. Rebuild the MCP server's Docker image
 so agents see the new type.
 
@@ -166,7 +166,7 @@ uses its drawing, you can also delete the drawing from `generate.mjs`.
 - Head/drive drawings are named after the drive (`hexDrive`, `phDrive`,
   `pzDrive`, `externalHex`, `carriageHead`). Profiles are named after the head
   (`socket`, `button`, `wideHead`, `countersunk`, `woodCountersunk`, `bolt`,
-  `pan`, `carriage`).
+  `pan`, `carriage`, `insert`).
 
 ## Output details
 
@@ -175,8 +175,8 @@ uses its drawing, you can also delete the drawing from `generate.mjs`.
 - Each label is **38 × 12 mm**, with **2 mm gaps**. Labels contain only icons
   and editable sizing text. The hardware name and note sit to the left,
   outside the labels.
-- Screws and bolts show two icons (profile + head/drive). Nuts and washers
-  show one.
+- Screws and bolts show two icons (profile + head/drive). Threaded inserts
+  show two views; nuts and washers show one.
 - The SVG sizes are in mm. Print at 100% or actual size, not "fit to page".
 - Each sheet embeds its **own copy** of all the drawings, as `<symbol>`
   elements. It doesn't link to `icons/`, so the sheets stay self-contained and
@@ -230,8 +230,16 @@ grep -L 'fill="white"' icons/*.svg | wc -l   # should equal the number of icons
   written as `diameter x length` with no `M`. Length includes the head.
 - **Carriage / coach bolts:** M5–M10. Length is measured below the head.
 - **Low-profile wide-head screw** is kept separate from the hex-head bolt.
-- **Removed types:** flange nut, grub/set screw, knurled threaded insert, and
-  thin (jam) hex nut.
+- **Removed types:** flange nut, grub/set screw, and thin (jam) hex nut.
+  Heat-set threaded inserts have since been added back as a separate type.
+- **Wood threaded insert** (screw-in, flanged, hex drive): M4–M10, written as
+  `inner thread x overall length`, for example `M6 x 13`. Category `insert`,
+  head `flanged`. Reuses the `hexDrive` end view; the `insert` profile shows
+  the flange, external wood thread and the through bore.
+- **Heat-set threaded insert** (knurled brass): M2.5–M8, written as
+  `inner thread x overall length`, for example `M3 x 5`. Category `insert`;
+  the icon pairs a knurled side profile with an end-on bore view. Lengths are
+  suggested organizer sizes and may not match every insert manufacturer.
 - **Icons:** thickened for a 10 mm print height on a 12 mm plate. The
   wide-head profile doesn't show the socket (the drive icon does), and the
   carriage profile doesn't show the head line.

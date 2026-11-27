@@ -5,7 +5,7 @@ import { CATEGORIES, DRIVES, HEADS } from '../../catalog.mjs';
 import type { Catalog, Category } from './catalog.ts';
 import { getIcon, listCombinations, searchIcons } from './query.ts';
 
-const INSTRUCTIONS = `Read-only catalog of hardware icons (screws, bolts, nuts and washers) for printed organizer labels.
+const INSTRUCTIONS = `Read-only catalog of hardware icons (screws, bolts, threaded inserts, nuts and washers) for printed organizer labels.
 Use search_icons to find hardware ids from a description, get_icon to fetch an icon's SVG, and list_combinations to see which sizes and lengths each type comes in.
 Machine threads (thread: "M5") and wood-screw diameters (diameter_mm: 5) are separate size systems.
 This server returns icons and catalog data only. Label text, label design and layout are up to the client.`;
@@ -54,8 +54,8 @@ export function createServer(catalog: Catalog, version = '0.0.0'): McpServer {
       inputSchema: z.object({
         query: z.string().max(200).optional().describe('Free text, such as "Phillips countersunk wood screw" or "lock washer".'),
         category: categoryEnum.optional(),
-        head: headEnum.optional().describe('Head shape. Screws and bolts only.'),
-        drive: driveEnum.optional().describe('Drive type. Screws and bolts only.'),
+        head: headEnum.optional().describe('Head shape. Screws, bolts and inserts only.'),
+        drive: driveEnum.optional().describe('Drive type. Screws, bolts and inserts only.'),
         thread: threadInput.optional(),
         diameter_mm: diameterInput.optional(),
         length_mm: z.number().positive().optional().describe('Length in mm; keeps only types listing that length.'),

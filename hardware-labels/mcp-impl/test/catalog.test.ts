@@ -38,6 +38,11 @@ describe('validateHardware search fields', () => {
     assert.match(problemsWith('hex_nut', entry => Object.assign(entry, { category: 'bolt', head: 'hex', drive: 'external_hex' })).join(), /sizing can't be "thread"/);
   });
 
+  test('requires inserts to use thread-length sizing', () => {
+    assert.match(problemsWith('wood_threaded_insert', entry => Object.assign(entry, { sizing: 'diameter-length', sizes: { 6: [13] } })).join(), /an insert must use sizing "thread-length"/);
+    assert.match(problemsWith('wood_threaded_insert', entry => Object.assign(entry, { sizing: 'thread', glyphs: ['insert'], sizes: ['M6'] })).join(), /an insert needs lengths/);
+  });
+
   test('checks aliases', () => {
     assert.match(problemsWith('hex_nut', entry => (entry.aliases = [])).join(), /non-empty array/);
     assert.match(problemsWith('hex_nut', entry => (entry.aliases = [' '])).join(), /non-empty strings/);

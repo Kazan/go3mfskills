@@ -2,9 +2,9 @@
 // Importing this module has no side effects.
 
 export const SIZING = new Set(['thread', 'thread-length', 'diameter-length']);
-export const CATEGORIES = new Set(['screw', 'bolt', 'nut', 'washer']);
+export const CATEGORIES = new Set(['screw', 'bolt', 'insert', 'nut', 'washer']);
 // Controlled vocabularies, so search filters stay consistent across entries.
-export const HEADS = new Set(['socket', 'button', 'low_profile', 'countersunk', 'pan', 'hex', 'round']);
+export const HEADS = new Set(['socket', 'button', 'low_profile', 'countersunk', 'pan', 'hex', 'round', 'flanged']);
 export const DRIVES = new Set(['hex_socket', 'phillips', 'pozidriv', 'external_hex', 'none']);
 
 const REQUIRED_KEYS = ['id', 'name', 'note', 'icon', 'glyphs', 'sizing', 'sizes', 'category'];
@@ -118,7 +118,9 @@ function validateSearchFields(entry, where, fail) {
     if (entry.sizing !== 'thread') fail(where, `a ${entry.category} must use sizing "thread"`);
     for (const key of ['head', 'drive']) if (key in entry) fail(where, `a ${entry.category} has no ${key}`);
   } else {
-    if (entry.sizing === 'thread') fail(where, `a ${entry.category} needs lengths, so sizing can't be "thread"`);
+    const article = entry.category === 'insert' ? 'an' : 'a';
+    if (entry.sizing === 'thread') fail(where, `${article} ${entry.category} needs lengths, so sizing can't be "thread"`);
+    if (entry.category === 'insert' && entry.sizing !== 'thread-length') fail(where, 'an insert must use sizing "thread-length" (its inner machine thread)');
     if (!HEADS.has(entry.head)) fail(where, `head must be one of ${[...HEADS].join(', ')}`);
     if (!DRIVES.has(entry.drive)) fail(where, `drive must be one of ${[...DRIVES].join(', ')}`);
   }

@@ -67,7 +67,7 @@ describe('stdio server', () => {
 
   test('lists and reads icon resources', async () => {
     const { resources } = await client.listResources();
-    assert.equal(resources.length, 16);
+    assert.equal(resources.length, 18);
     const { contents } = await client.readResource({ uri: 'hardware-icons://icons/hex_nut.svg' });
     assert.equal(contents[0] && 'text' in contents[0] ? contents[0].text : undefined, await readFile(path.join(defaultDataDir, 'icons', 'hex_nut.svg'), 'utf8'));
     await assert.rejects(client.readResource({ uri: 'hardware-icons://icons/torx_screw.svg' }), /No hardware icon "torx_screw"/);

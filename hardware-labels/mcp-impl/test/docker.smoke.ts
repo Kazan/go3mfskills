@@ -22,7 +22,7 @@ test(`${image} serves icons over stdio`, async () => {
   );
   try {
     const { resources } = await client.listResources();
-    assert.equal(resources.length, 16);
+    assert.equal(resources.length, 18);
     const result = (await client.callTool({ name: 'get_icon', arguments: { id: 'hex_nut' } })) as { structuredContent?: { svg?: string } };
     assert.equal(result.structuredContent?.svg, await readFile(path.join(defaultDataDir, 'icons', 'hex_nut.svg'), 'utf8'));
   } finally {

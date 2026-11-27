@@ -1,6 +1,6 @@
 ---
 name: solidcraft-hardware-label
-description: Adds a 42 x 14 x 0.92 mm organizer label for screws, bolts, nuts or washers to the active SolidCraft design — hardware icon from the hardware-icons MCP server on the left, size text on the right, flush two-colour inlays, 0.4 mm edge fillets, one component per label laid out on a growing square grid. Use when asked to make, add or batch hardware labels, bin/drawer tags or fastener labels in SolidCraft, e.g. "M6 hex-head bolt 85/65" or "label for M4 nyloc nuts".
+description: Adds a 42 x 14 x 0.92 mm organizer label for screws, bolts, threaded inserts, nuts or washers to the active SolidCraft design — hardware icon from the hardware-icons MCP server on the left, size text on the right, flush two-colour inlays, 0.4 mm edge fillets, one component per label laid out on a growing square grid. Use when asked to make, add or batch hardware labels, bin/drawer tags or fastener labels in SolidCraft, e.g. "M6 hex-head bolt 85/65" or "label for M4 nyloc nuts".
 ---
 
 # SolidCraft hardware label

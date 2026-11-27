@@ -74,11 +74,11 @@ The source of truth is [`hardware.json`](../hardware.json), described in the
 [hardware labels README](../README.md), including the search fields
 `category`, `head`, `drive` and `aliases`.
 
-- There are 16 hardware types. Each has one generated, flattened SVG at
+- There are 18 hardware types. Each has one generated, flattened SVG at
   `icons/<id>.svg`: one black path with real holes, 10 mm tall, with a
   physical width and a `viewBox`.
-- Screws and bolts combine a profile view and a head/drive view into one
-  icon. Nuts and washers have one view.
+- Screws and bolts combine a profile view and a head/drive view into one icon.
+  Threaded inserts have two views; nuts and washers have one.
 - **Icons identify hardware types, not dimensions.** An M3 and an M8
   socket-head cap screw use the same SVG. Sizes and lengths only decide
   which catalog entries match.
@@ -112,7 +112,7 @@ Finds hardware types that match the request.
 | Input | Meaning |
 |---|---|
 | `query` | Free text matched against IDs, names, aliases, head, drive and notes |
-| `category` | `screw`, `bolt`, `nut` or `washer` |
+| `category` | `screw`, `bolt`, `insert`, `nut` or `washer` |
 | `head` | `socket`, `button`, `low_profile`, `countersunk`, `pan`, `hex` or `round` |
 | `drive` | `hex_socket`, `phillips`, `pozidriv`, `external_hex` or `none` |
 | `thread` | Machine thread, for example `M3` (case-insensitive) |
@@ -251,7 +251,7 @@ hardware-icons://icons/{id}.svg
 ```
 
 Serves the same bytes as `get_icon`, for clients that use resources.
-Listing resources returns all 16 icons, and the `id` variable supports
+Listing resources returns all 18 icons, and the `id` variable supports
 completion.
 
 ## Runtime rules

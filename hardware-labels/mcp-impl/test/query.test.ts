@@ -40,6 +40,12 @@ describe('searchIcons', () => {
     assert.deepEqual(ids({ query: 'Lock washer', thread: 'M4' }), ['split_lock_washer', 'serrated_lock_washer']);
   });
 
+  test('finds threaded inserts by alias and size', () => {
+    assert.deepEqual(ids({ query: 'furniture insert', thread: 'M8', length_mm: 15 }), ['wood_threaded_insert']);
+    assert.deepEqual(ids({ query: 'heat-set insert', thread: 'M3', length_mm: 5 }), ['heat_set_insert']);
+    assert.deepEqual(ids({ category: 'insert' }), ['wood_threaded_insert', 'heat_set_insert']);
+  });
+
   test('explains words that match nothing', () => {
     const result = searchIcons(catalog, { query: 'Torx screw' });
     assert.deepEqual(result.matches, []);

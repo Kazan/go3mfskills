@@ -200,6 +200,45 @@
       }
     },
     {
+      "id": "wood_threaded_insert",
+      "name": "Threaded insert: wood",
+      "note": "Screw-in; hex drive; flanged; overall length",
+      "category": "insert",
+      "head": "flanged",
+      "drive": "hex_socket",
+      "aliases": ["threaded insert", "screw-in insert", "furniture insert", "wood insert", "insert nut", "E-type insert", "hex drive insert"],
+      "icon": "icons/wood_threaded_insert.svg",
+      "glyphs": ["insert", "hexDrive"],
+      "sizing": "thread-length",
+      "sizes": {
+        "M4": [8, 10],
+        "M5": [10, 13],
+        "M6": [13, 15, 20],
+        "M8": [13, 15, 20],
+        "M10": [15, 20, 25]
+      }
+    },
+    {
+      "id": "heat_set_insert",
+      "name": "Threaded insert: heat-set",
+      "note": "Knurled brass; soldered in; overall length",
+      "category": "insert",
+      "head": "round",
+      "drive": "none",
+      "aliases": ["heat-set insert", "heat set insert", "knurled insert", "brass insert", "soldering insert", "3d printer insert"],
+      "icon": "icons/heat_set_insert.svg",
+      "glyphs": ["heatSet", "insertBore"],
+      "sizing": "thread-length",
+      "sizes": {
+        "M2.5": [4, 5, 6],
+        "M3": [4, 5, 6],
+        "M4": [5, 6, 8],
+        "M5": [6, 8, 10],
+        "M6": [8, 10, 12],
+        "M8": [10, 12, 15]
+      }
+    },
+    {
       "id": "hex_nut",
       "name": "Hex nut",
       "note": "Standard hexagonal nut",
