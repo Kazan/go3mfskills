@@ -42,7 +42,8 @@ a separate recipe. Do not change the 42 mm pitch to fill leftover drawer space.
 Before modeling a bin, ask with `ask_user` in **one** form, after
 pre-filling anything the request already states. Skip only the fields the user
 answered explicitly; a request that says nothing about a feature has not
-declined it. For baseplates ask only for NX, NY and backing thickness (default 1 mm).
+declined it. For baseplates ask only for NX, NY, backing thickness (default 1 mm)
+and the two Output fields.
 
 | Field | Choices | Default | Notes |
 |---|---|---|---|
@@ -142,6 +143,8 @@ it there, say that SolidCraft's open design still points at the temporary file.
   a choice between an integral pocket and a removable insert.
 - Drawer dimensions do not accommodate a whole cell, or a bin exceeds the
   available height/print bed; present whole-cell alternatives instead of scaling.
+- The output folder is ambiguous, outside the current project, or already
+  holds files with the same names.
 - Existing Gridfinity parts use different floor, lip, clearance or height
   conventions, or an edit would alter shared parameters/components.
 - The requested wall leaves no valid inner corner radius or object clearance

@@ -257,7 +257,8 @@ Retained reference bodies must be excluded from printable exports.
   Zero overlap does not prove correct seating or physical fit.
 - View top and bottom (or a section) to count feet/sockets, check compartment
   openings and pocket access. Take an iso screenshot for the final shape.
-- Save CAD. Export e.g. `file.export {path:"<allowed>/bin.3mf",
+- Save CAD to the agreed project folder (SKILL.md, Output location). Export e.g.
+  `file.export {path:"<project>/gridfinity/bin-2x2x3/bin-2x2x3.3mf",
   bodies:["GF Bin"], quality:"fine"}`. Check warnings/skipped bodies and actual
   exported body scope; restore assembly/test placement or lay out parts at Z 0
   before printing. Hidden reference bodies are not a substitute for filtering.
