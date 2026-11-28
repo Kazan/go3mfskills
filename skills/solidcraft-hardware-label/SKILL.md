@@ -9,6 +9,30 @@ Needs two MCP servers: **solidcraft** and **hardware-icons**. Load their tools
 with tool search first. Always work in the **active** SolidCraft design; never
 start a new design or open a file unless the user says so.
 
+## Scope and Entry Gate
+
+Use this skill for **standalone labels only**: independent 42×14 mm components 
+arranged in a grid for drawer systems, label sheets, storage racks, or organizing 
+multiple labeled items in one design.
+
+**NOT for Gridfinity bins.** If the active design contains a Gridfinity bin and you 
+want the label embedded directly into the bin's surface (front wall, scoop, or ledge), 
+use **solidcraft-gridfinity-bin-labels** instead.
+
+### Entry check (Step 0)
+
+Before starting Step 1 (Parse), always:
+
+1. Run `component.list` and check for any component with name matching `GF Bin*` 
+   OR inspect features for `GF Envelope`, `GF Cavity`, `GF Feet`
+2. If a Gridfinity bin is detected:
+   - Ask user: "This design contains a Gridfinity bin. Would you like to:"
+   - Offer two options:
+     - **"Add a standalone label component to this design"** (use this skill)
+     - **"Embed a label directly in the bin's surface"** (use solidcraft-gridfinity-bin-labels skill)
+3. If user picks embedded, stop and load/invoke **solidcraft-gridfinity-bin-labels**
+4. If user picks standalone, proceed normally to Step 1
+
 ## Label spec (fixed unless the user overrides it)
 
 | Item | Value |
@@ -40,6 +64,7 @@ verify the sliced height or guarantee physical printing tolerances.
 Copy this checklist and tick it off:
 
 ```
+- [ ] 0. Entry gate: check for Gridfinity bin and clarify route
 - [ ] 1. Parse the request; ask if anything below is unclear
 - [ ] 2. Resolve icon(s) with hardware-icons
 - [ ] 3. Read the active design: parameters, existing labels, next number and slot
@@ -48,6 +73,8 @@ Copy this checklist and tick it off:
 - [ ] 6. Verify, screenshot, save
 ```
 
+0. **Entry gate.** Run `component.list` and check for Gridfinity bin (see [Scope](#scope-and-entry-gate)).
+   If bin detected, ask user to clarify standalone vs embedded route. Stop if embedded.
 1. **Parse.** Extract hardware type, thread (`M6`) or wood-screw diameter, and
    lengths. Several labels in one request: build them one at a time, in order.
 2. **Icons.** `search_icons` with `category`, `head`, `drive`, `thread`/`diameter_mm`;
@@ -66,6 +93,8 @@ Copy this checklist and tick it off:
 
 ## Ask for clarification (ask_user) when
 
+- no SolidCraft design is open;
+- the active design is a **Gridfinity bin** (use entry gate above; offer choice of route);
 - the hardware type is ambiguous (e.g. "M5 screw": socket, button, countersunk,
   pan?) or `search_icons` returns several or no matches;
 - the thread/diameter is not in the icon's `sizes` (lengths not listed by
@@ -73,7 +102,6 @@ Copy this checklist and tick it off:
 - the text will not fit the text zone even at 2.5 mm cap height;
 - the active design has bodies outside `Label NN` components, or labels built
   to a different spec: confirm before mixing;
-- no SolidCraft design is open.
 
 Do not ask about anything the spec table already answers.
 
