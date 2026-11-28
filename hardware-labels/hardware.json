@@ -1,0 +1,319 @@
+{
+  "units": "mm",
+  "hardware": [
+    {
+      "id": "socket_head_cap_screw",
+      "name": "Socket-head cap screw",
+      "note": "Hex socket; length below head",
+      "category": "screw",
+      "head": "socket",
+      "drive": "hex_socket",
+      "aliases": ["SHCS", "cap screw", "socket cap screw", "Allen screw", "Allen bolt", "ISO 4762", "DIN 912"],
+      "icon": "icons/socket_head_cap_screw.svg",
+      "glyphs": ["socket", "hexDrive"],
+      "sizing": "thread-length",
+      "sizes": {
+        "M2.5": [3, 4, 5, 6, 8, 10, 12, 16, 20],
+        "M3": [4, 5, 6, 8, 10, 12, 16, 20, 25, 30],
+        "M4": [6, 8, 10, 12, 16, 20, 25, 30, 35, 40],
+        "M5": [8, 10, 12, 16, 20, 25, 30, 35, 40, 45, 50],
+        "M6": [10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 60],
+        "M7": [10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 60],
+        "M8": [12, 16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80],
+        "M9": [12, 16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80],
+        "M10": [16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100]
+      }
+    },
+    {
+      "id": "button_head_screw",
+      "name": "Button-head screw",
+      "note": "Hex socket; length below head",
+      "category": "screw",
+      "head": "button",
+      "drive": "hex_socket",
+      "aliases": ["BHCS", "button screw", "Allen button screw", "ISO 7380"],
+      "icon": "icons/button_head_screw.svg",
+      "glyphs": ["button", "hexDrive"],
+      "sizing": "thread-length",
+      "sizes": {
+        "M2.5": [3, 4, 5, 6, 8, 10, 12, 16, 20],
+        "M3": [4, 5, 6, 8, 10, 12, 16, 20, 25, 30],
+        "M4": [6, 8, 10, 12, 16, 20, 25, 30, 35, 40],
+        "M5": [8, 10, 12, 16, 20, 25, 30, 35, 40, 45, 50],
+        "M6": [10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 60],
+        "M7": [10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 60],
+        "M8": [12, 16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80],
+        "M9": [12, 16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80],
+        "M10": [16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100]
+      }
+    },
+    {
+      "id": "low_profile_wide_head_screw",
+      "name": "Low-profile wide-head screw",
+      "note": "Hex socket; thin head; length below head",
+      "category": "screw",
+      "head": "low_profile",
+      "drive": "hex_socket",
+      "aliases": ["wafer head screw", "thin head screw", "low head screw"],
+      "icon": "icons/low_profile_wide_head_screw.svg",
+      "glyphs": ["wideHead", "hexDrive"],
+      "sizing": "thread-length",
+      "sizes": {
+        "M2.5": [3, 4, 5, 6, 8, 10, 12, 16, 20],
+        "M3": [4, 5, 6, 8, 10, 12, 16, 20, 25, 30],
+        "M4": [6, 8, 10, 12, 16, 20, 25, 30, 35, 40],
+        "M5": [8, 10, 12, 16, 20, 25, 30, 35, 40, 45, 50],
+        "M6": [10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 60],
+        "M7": [10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 60],
+        "M8": [12, 16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80],
+        "M9": [12, 16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80],
+        "M10": [16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100]
+      }
+    },
+    {
+      "id": "countersunk_screw",
+      "name": "Countersunk screw",
+      "note": "Hex socket; length includes head",
+      "category": "screw",
+      "head": "countersunk",
+      "drive": "hex_socket",
+      "aliases": ["CSK", "flat head screw", "FHCS", "countersunk socket screw", "ISO 10642", "DIN 7991"],
+      "icon": "icons/countersunk_screw.svg",
+      "glyphs": ["countersunk", "hexDrive"],
+      "sizing": "thread-length",
+      "sizes": {
+        "M2.5": [3, 4, 5, 6, 8, 10, 12, 16, 20],
+        "M3": [4, 5, 6, 8, 10, 12, 16, 20, 25, 30],
+        "M4": [6, 8, 10, 12, 16, 20, 25, 30, 35, 40],
+        "M5": [8, 10, 12, 16, 20, 25, 30, 35, 40, 45, 50],
+        "M6": [10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 60],
+        "M7": [10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 60],
+        "M8": [12, 16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80],
+        "M9": [12, 16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80],
+        "M10": [16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100]
+      }
+    },
+    {
+      "id": "wood_screw_ph_countersunk",
+      "name": "Wood screw: PH countersunk",
+      "note": "Phillips; pointed tip; length includes head",
+      "category": "screw",
+      "head": "countersunk",
+      "drive": "phillips",
+      "aliases": ["wood screw", "chipboard screw", "PH wood screw", "flat head wood screw"],
+      "icon": "icons/wood_screw_ph_countersunk.svg",
+      "glyphs": ["woodCountersunk", "phDrive"],
+      "sizing": "diameter-length",
+      "sizes": {
+        "2.5": [10, 12, 16, 20, 25, 30],
+        "3": [12, 16, 20, 25, 30, 35, 40],
+        "4": [16, 20, 25, 30, 35, 40, 45, 50, 60],
+        "5": [20, 25, 30, 35, 40, 45, 50, 60, 70, 80],
+        "6": [25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120],
+        "8": [40, 50, 60, 70, 80, 90, 100, 120, 140, 160]
+      }
+    },
+    {
+      "id": "wood_screw_pz_countersunk",
+      "name": "Wood screw: PZ countersunk",
+      "note": "Pozidriv; pointed tip; length includes head",
+      "category": "screw",
+      "head": "countersunk",
+      "drive": "pozidriv",
+      "aliases": ["wood screw", "chipboard screw", "PZ wood screw", "flat head wood screw"],
+      "icon": "icons/wood_screw_pz_countersunk.svg",
+      "glyphs": ["woodCountersunk", "pzDrive"],
+      "sizing": "diameter-length",
+      "sizes": {
+        "2.5": [10, 12, 16, 20, 25, 30],
+        "3": [12, 16, 20, 25, 30, 35, 40],
+        "4": [16, 20, 25, 30, 35, 40, 45, 50, 60],
+        "5": [20, 25, 30, 35, 40, 45, 50, 60, 70, 80],
+        "6": [25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120],
+        "8": [40, 50, 60, 70, 80, 90, 100, 120, 140, 160]
+      }
+    },
+    {
+      "id": "hex_head_bolt",
+      "name": "Hex-head bolt",
+      "note": "External hex; length below head",
+      "category": "bolt",
+      "head": "hex",
+      "drive": "external_hex",
+      "aliases": ["hex bolt", "hex screw", "hex cap screw", "ISO 4017", "DIN 933"],
+      "icon": "icons/hex_head_bolt.svg",
+      "glyphs": ["bolt", "externalHex"],
+      "sizing": "thread-length",
+      "sizes": {
+        "M2.5": [6, 8, 10, 12, 16, 20],
+        "M3": [6, 8, 10, 12, 16, 20, 25, 30],
+        "M4": [8, 10, 12, 16, 20, 25, 30, 35, 40],
+        "M5": [10, 12, 16, 20, 25, 30, 35, 40, 45, 50],
+        "M6": [12, 16, 20, 25, 30, 35, 40, 45, 50, 60],
+        "M7": [16, 20, 25, 30, 35, 40, 45, 50, 60],
+        "M8": [16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80],
+        "M9": [20, 25, 30, 35, 40, 45, 50, 60, 70, 80],
+        "M10": [20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100]
+      }
+    },
+    {
+      "id": "carriage_bolt",
+      "name": "Carriage / coach bolt",
+      "note": "Round head; square neck; length below head",
+      "category": "bolt",
+      "head": "round",
+      "drive": "none",
+      "aliases": ["coach bolt", "cup head bolt", "round head square neck bolt", "DIN 603"],
+      "icon": "icons/carriage_bolt.svg",
+      "glyphs": ["carriage", "carriageHead"],
+      "sizing": "thread-length",
+      "sizes": {
+        "M5": [12, 16, 20, 25, 30, 35, 40, 50],
+        "M6": [16, 20, 25, 30, 35, 40, 50, 60],
+        "M7": [16, 20, 25, 30, 35, 40, 50, 60],
+        "M8": [20, 25, 30, 35, 40, 50, 60, 70, 80],
+        "M9": [20, 25, 30, 35, 40, 50, 60, 70, 80],
+        "M10": [25, 30, 35, 40, 50, 60, 70, 80, 90, 100]
+      }
+    },
+    {
+      "id": "pan_head_screw",
+      "name": "Pan-head screw",
+      "note": "Phillips; length below head",
+      "category": "screw",
+      "head": "pan",
+      "drive": "phillips",
+      "aliases": ["pan head", "PH machine screw", "cross recessed pan head screw", "ISO 7045"],
+      "icon": "icons/pan_head_screw.svg",
+      "glyphs": ["pan", "phDrive"],
+      "sizing": "thread-length",
+      "sizes": {
+        "M2.5": [3, 4, 5, 6, 8, 10, 12, 16, 20],
+        "M3": [4, 5, 6, 8, 10, 12, 16, 20, 25, 30],
+        "M4": [6, 8, 10, 12, 16, 20, 25, 30, 35, 40],
+        "M5": [8, 10, 12, 16, 20, 25, 30, 35, 40, 45, 50],
+        "M6": [10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 60],
+        "M7": [10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 60],
+        "M8": [12, 16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80],
+        "M9": [12, 16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80],
+        "M10": [16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100]
+      }
+    },
+    {
+      "id": "wood_threaded_insert",
+      "name": "Threaded insert: wood",
+      "note": "Screw-in; hex drive; flanged; overall length",
+      "category": "insert",
+      "head": "flanged",
+      "drive": "hex_socket",
+      "aliases": ["threaded insert", "screw-in insert", "furniture insert", "wood insert", "insert nut", "E-type insert", "hex drive insert"],
+      "icon": "icons/wood_threaded_insert.svg",
+      "glyphs": ["insert", "hexDrive"],
+      "sizing": "thread-length",
+      "sizes": {
+        "M4": [8, 10],
+        "M5": [10, 13],
+        "M6": [13, 15, 20],
+        "M8": [13, 15, 20],
+        "M10": [15, 20, 25]
+      }
+    },
+    {
+      "id": "heat_set_insert",
+      "name": "Threaded insert: heat-set",
+      "note": "Knurled brass; soldered in; overall length",
+      "category": "insert",
+      "head": "round",
+      "drive": "none",
+      "aliases": ["heat-set insert", "heat set insert", "knurled insert", "brass insert", "soldering insert", "3d printer insert"],
+      "icon": "icons/heat_set_insert.svg",
+      "glyphs": ["heatSet", "insertBore"],
+      "sizing": "thread-length",
+      "sizes": {
+        "M2.5": [4, 5, 6],
+        "M3": [4, 5, 6],
+        "M4": [5, 6, 8],
+        "M5": [6, 8, 10],
+        "M6": [8, 10, 12],
+        "M8": [10, 12, 15]
+      }
+    },
+    {
+      "id": "hex_nut",
+      "name": "Hex nut",
+      "note": "Standard hexagonal nut",
+      "category": "nut",
+      "aliases": ["nut", "plain nut", "ISO 4032", "DIN 934"],
+      "icon": "icons/hex_nut.svg",
+      "glyphs": ["nut"],
+      "sizing": "thread",
+      "sizes": ["M2.5", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10"]
+    },
+    {
+      "id": "nyloc_nut",
+      "name": "Nyloc nut",
+      "note": "Nylon-insert locking nut",
+      "category": "nut",
+      "aliases": ["nylock nut", "nylon lock nut", "lock nut", "self-locking nut", "DIN 985"],
+      "icon": "icons/nyloc_nut.svg",
+      "glyphs": ["nyloc"],
+      "sizing": "thread",
+      "sizes": ["M2.5", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10"]
+    },
+    {
+      "id": "acorn_nut",
+      "name": "Acorn / cap nut",
+      "note": "Domed closed end; covers bolt tip",
+      "category": "nut",
+      "aliases": ["cap nut", "dome nut", "domed nut", "DIN 1587"],
+      "icon": "icons/acorn_nut.svg",
+      "glyphs": ["acorn"],
+      "sizing": "thread",
+      "sizes": ["M2.5", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10"]
+    },
+    {
+      "id": "wing_nut",
+      "name": "Wing nut",
+      "note": "Hand-tightened winged nut",
+      "category": "nut",
+      "aliases": ["butterfly nut", "thumb nut", "DIN 315"],
+      "icon": "icons/wing_nut.svg",
+      "glyphs": ["wing"],
+      "sizing": "thread",
+      "sizes": ["M2.5", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10"]
+    },
+    {
+      "id": "flat_washer",
+      "name": "Flat washer",
+      "note": "Thread fit; not outside diameter",
+      "category": "washer",
+      "aliases": ["washer", "plain washer", "ISO 7089", "DIN 125"],
+      "icon": "icons/flat_washer.svg",
+      "glyphs": ["washer"],
+      "sizing": "thread",
+      "sizes": ["M2.5", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10"]
+    },
+    {
+      "id": "split_lock_washer",
+      "name": "Split lock washer",
+      "note": "Split-ring / spring washer",
+      "category": "washer",
+      "aliases": ["spring washer", "split washer", "lock washer", "helical spring washer", "DIN 127"],
+      "icon": "icons/split_lock_washer.svg",
+      "glyphs": ["split"],
+      "sizing": "thread",
+      "sizes": ["M2.5", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10"]
+    },
+    {
+      "id": "serrated_lock_washer",
+      "name": "Serrated lock washer",
+      "note": "External-tooth / star washer",
+      "category": "washer",
+      "aliases": ["star washer", "tooth lock washer", "external tooth washer", "lock washer", "DIN 6798"],
+      "icon": "icons/serrated_lock_washer.svg",
+      "glyphs": ["serrated"],
+      "sizing": "thread",
+      "sizes": ["M2.5", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10"]
+    }
+  ]
+}
