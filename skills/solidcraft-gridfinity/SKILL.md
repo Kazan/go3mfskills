@@ -39,14 +39,16 @@ a separate recipe. Do not change the 42 mm pitch to fill leftover drawer space.
 
 ## Bin options
 
-Before modeling a bin, ask with `ask_user` in **one** form, after
-pre-filling anything the request already states. Skip only the fields the user
-answered explicitly; a request that says nothing about a feature has not
-declined it. For baseplates ask only for NX, NY, backing thickness (default 1 mm)
-and the two Output fields.
+Before modeling, inspect the open designs (Workflow step 2, read-only), then
+ask with `ask_user` in **one** form, after pre-filling anything the request
+already states. Skip only the fields the user answered explicitly; a request
+that says nothing about a feature has not declined it. For baseplates ask only
+for Target design, NX, NY, backing thickness (default 1 mm) and the two Output
+fields.
 
 | Field | Choices | Default | Notes |
 |---|---|---|---|
+| Target design | new design in a new tab / add to the active design / modify a part in the active design | new tab, or the active design when it is empty and unsaved | Name the active design, its file and its Gridfinity parts in the field description; see [Target design](#target-design) |
 | Footprint | NX, NY positive integers | none, must be given | Grid cells, not mm |
 | Height | HU integer >= 2 | none, must be given | Height is `7 * HU` mm. For a target in mm, offer the HU below and above it (60 mm: HU 8 = 56 mm or HU 9 = 63 mm); never round silently |
 | Finger scoop | yes / no; weight 0 < s <= 1 | yes, s = 1 | Curved ramp on the front (-Y) wall, radius `s * (H - 7) / 2` |
@@ -61,11 +63,32 @@ centre or right, say that these recipes do not cover it. Offer to build the
 bin without it, or to develop and measure a separate recipe.
 Record the answers in the final report.
 
+## Target design
+
+- **New design (new tab).** `new_design {name, new_tab:true}` and build
+  there. The design that was open stays open and unchanged. Name the new design
+  after the output folder. Over a design with content, never run `open`, or
+  `new_design` without `new_tab`: either one replaces the design.
+- **Add to the active design.** Build in a new root component next to what is
+  already there. Check that GF_/BP_ names are free and namespace them if not
+  (for example GF2_). Place the part where it does not overlap existing bodies,
+  unless the user asked for a mating check.
+- **Modify a part in the active design.** List its Gridfinity components in
+  the form and let the user pick one. Change only that component's parameters
+  and features. Before changing a parameter that other parts use, list those
+  parts and ask. Run `check_parameters` with the new values before you set them.
+
+If several designs are open, the form names the active one. To work in
+another, switch with `documents {action:"switch"}` only after the user picks
+it. When you add to or modify an existing design, save to its existing file,
+or ask before saving it under another name. Exports still go to the
+[Output location](#output-location).
+
 ## Workflow
 
 ```
-- [ ] 1. Establish the part type, then ask for the bin options in one form
-- [ ] 2. Inspect the active document and plan names, placement and parameters
+- [ ] 1. Inspect the open designs (read-only) and establish the part type
+- [ ] 2. Ask the options form, including the target design and output folder
 - [ ] 3. Calculate geometry, expected volumes and bounding boxes
 - [ ] 4. Build the envelope, then the per-cell foot/socket interface
 - [ ] 5. Add the chosen scoop/tab, then compartments or object pockets
@@ -73,15 +96,17 @@ Record the answers in the final report.
 - [ ] 7. Save CAD; export only requested printable bodies; report verification
 ```
 
-1. **Scope.** For a bin, ask the [Bin options](#bin-options) form. Also ask for
+1. **State.** Read `documents` (or `document.list`) and
+   `inspect_design {bodies:"names", sketches:false, timeline:"summary"}` for
+   the active design: its name, file, dirty flag, components and GF_/BP_
+   parameters. Change nothing yet.
+2. **Scope.** Ask the [Bin options](#bin-options) form, then act only on the
+   chosen [Target design](#target-design). Also ask for
    unequal compartment dimensions, drawer measurements, or object dimensions
    and desired clearance. NX/NY must be positive integers. These open-bin
    recipes require HU >= 2, and HU >= 3 with a label tab.
    Distinguish grid units from mm; do not interpret "35 mm usable depth" as HU 5.
-2. **State.** Read `document.list` and
-   `inspect_design {measure:false, sketches:false}`. Act on the active document.
-   Never replace it with `new_design`/`open` without permission. For tests, ask
-   to use a separate `new_design {new_tab:true}` or a headless CLI process.
+   Then calculate geometry, expected volumes and bounding boxes.
 3. **Ownership.** Create one root-level component per printable part using
    `component.create {parent:0, activate:true}`. Give each part unique feature,
    body and parameter names. The reference recipes use GF_/BP_ for one part;
@@ -139,6 +164,8 @@ it there, say that SolidCraft's open design still points at the temporary file.
 
 - "Grid", "height", units, compartment arrangement or the target variant is unclear.
 - Any [Bin options](#bin-options) field is unanswered, including scoop and label tab.
+- It is unclear whether to build in a new design, add to the active one, or
+  modify one of its parts, or several designs are open.
 - A custom insert lacks a measured object envelope, orientation, clearance, or
   a choice between an integral pocket and a removable insert.
 - Drawer dimensions do not accommodate a whole cell, or a bin exceeds the
