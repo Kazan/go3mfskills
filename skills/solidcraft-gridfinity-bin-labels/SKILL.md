@@ -1,7 +1,8 @@
 # SolidCraft Gridfinity Bin Labels
 
-Embed hardware-icon labels **directly into Gridfinity bin geometry** (front wall, 
-lip, or ledge), with no backing plate. The label becomes part of the bin's exterior, 
+Embed hardware-icon labels **as 3D objects directly into Gridfinity bin geometry** 
+(front wall, lip, label tab, or ledge). The label is a solid, embedded component—
+icon and text as actual 3D shapes, not flat inlays. Part of the bin's exterior, 
 visible and permanent.
 
 Needs two MCP servers: **solidcraft** and **hardware-icons**. Load their tools 
@@ -13,45 +14,53 @@ must already be built.
 Use this skill when:
 - The active design contains a Gridfinity bin component (name matches `GF Bin*`)
 - The bin has built features: `GF Envelope`, `GF Cavity`, `GF Feet`, etc.
-- You want the label permanently embedded on the bin's exterior (not a separate component)
-- You want quick identification of bin contents without a separate labeled part
+- You want the label **permanently embedded as 3D geometry** on the bin's exterior
+- You want quick identification of bin contents as actual raised/recessed shapes
 
 **NOT for standalone labels.** If you need an independent 42×14 mm label component 
 to place in a grid, use **solidcraft-hardware-label** instead.
 
 ## Label location (choose one)
 
-| Location | Best for | Embedding method | Visibility | Notes |
+| Location | Best for | 3D embedding | Visibility | Tuning |
 |---|---|---|---|---|
-| **Front wall above scoop** | M-thread fasteners, most common | Cut pocket | High | Icon/text above the curved finger scoop; natural eye level when looking at bin |
-| **Finger scoop side wall** | Small fasteners (M3, M4) | Cut pocket or surface relief | Medium | Left or right edge of scoop curve; compact, doesn't interfere with scoop function |
-| **Label tab back (top)** | Any fastener | Surface relief or join | Highest | Flat ledge at back of bin; most prominent when bin is in a drawer looking back |
-| **Front lip edge** | Large fasteners (M8+) | Shallow cut or engraved | Medium | Thin inlay on front rim; visible from above when looking into bin |
+| **Front wall above scoop** | M-thread fasteners, most common | Extrude (cut or join) | High | X, Y position on flat wall; icon/text sizing |
+| **Finger scoop side wall** | Small fasteners (M3, M4) | Extrude (cut or join) | Medium | Curved surface; icon/text sizing; depth |
+| **Label tab back (top)** | Any fastener, **most common** | Extrude (cut or join) on flat ledge | Highest | **Y offset, Z lift, rotation, icon/text ratio** |
+| **Front lip edge** | Large fasteners (M8+) | Shallow extrude on thin rim | Medium | X position; compact sizing; icon/text ratio |
 
-## Embedding method
+## Embedding: 3D Objects, Not Inlays
 
-| Method | Icon | Text | Finish | Use when |
-|---|---|---|---|---|
-| **Cut pocket** (extrude with operation: "cut") | Recessed 0.3–0.5 mm | Recessed 0.3–0.5 mm | Professional, tactile | Standard; works on flat or gentle curves |
-| **Surface relief** (extrude with operation: "join") | Raised 0.3–0.5 mm | Raised 0.3–0.5 mm | Embossed look | Less common; raised text can catch on bin when stacking |
-| **Engraved** (cut very shallow, 0.2 mm) | Thin lines | Thin lines | Subtle, clean | Small text or fine icons; requires accurate depth control |
+The label is created as actual 3D geometry embedded in the bin:
 
-Default: **cut pocket**, 0.4 mm depth.
+| Embedding Type | Result | Depth | Use when |
+|---|---|---|---|
+| **Join (raised)** | Icon + text protrude from surface | +0.3–0.8 mm | Tactile, embossed look; most readable from across room |
+| **Cut (recessed)** | Icon + text cut into surface | −0.3–0.8 mm | Flush, professional look; recessed into bin material |
+| **Hybrid** | Icon raised, text cut (or vice versa) | Mixed | Icon prominent, text subtle (or vice versa) |
+
+Default: **Join (raised), 0.5 mm depth** — icon and text protrude as solid shapes.
 
 ## Parameters (add if missing)
 
-Document parameters control the label geometry. Add these if not already present:
+Document parameters control label sizing and placement. Add these if not already present:
 
 | Parameter | Value | Notes |
 |---|---|---|
-| `BinLabelDepth` | `0.4 mm` | Pocket depth (or relief height) |
-| `BinLabelIconWidth` | `12 mm` | Max icon width before scaling |
-| `BinLabelIconHeight` | `8 mm` | Max icon height before scaling |
-| `BinLabelTextHeight` | `3 mm` | Cap height for label text (can shrink to 2 mm if needed) |
+| `BinLabelEmbeddingDepth` | `0.5 mm` | Extrusion depth (join/cut); 0.3–0.8 mm typical |
+| `BinLabelIconScaleFactor` | `1.0` | Icon scaling: 0.8–1.2; tuned per label location |
+| `BinLabelTextScaleFactor` | `1.0` | Text scaling: 0.7–1.3; independent of icon |
+| `BinLabelIconWidth_mm` | `10 mm` | Target icon width (after scale); 8–14 mm typical |
+| `BinLabelTextHeight_mm` | `2.5 mm` | Target text cap height (after scale); 2–4 mm typical |
+| **Label Tab Placement (top lid):** | | |
+| `BinLabelTab_Y_offset` | `−2 mm` | Y distance from back edge of tab (inboard); tune ±1 mm |
+| `BinLabelTab_Z_lift` | `0 mm` | Z lift above tab surface; ±1 mm for subtle raise |
+| `BinLabelTab_rotation_deg` | `0` | Rotation around bin's Z axis; 0 or ±90° typical |
+| `BinLabelIconTextRatio` | `1.2` | Icon width ÷ text height; 1.0–1.5; controls visual balance |
 
 ## Workflow — Sequential Execution Required
 
-⚠️ **Steps 1–7 must execute in strict order. Each step has entry conditions, mandatory 
+⚠️ **Steps 1–8 must execute in strict order. Each step has entry conditions, mandatory 
 actions, and exit validation. Do not skip, combine, or abbreviate steps.**
 
 ### Step 1: Entry Gate and Location Choice
@@ -64,12 +73,12 @@ actions, and exit validation. Do not skip, combine, or abbreviate steps.**
 3. If not a Gridfinity bin, ask user to open the correct design
 4. If bin is confirmed, run `inspect_design {timeline: "summary", bodies: "names"}`
 5. Report to user: "Found Gridfinity bin: [name]. Where would you like the label?"
-6. Use `ask_user` form (below) to choose location
+6. Use `ask_user` form (below) to choose location, embedding type, and sizing
 
 **Ask_user form:**
 
 ```
-message: "Choose where to embed the label on the Gridfinity bin:"
+message: "Configure embedded label on Gridfinity bin:"
 
 requestedSchema: {
   "properties": {
@@ -84,45 +93,51 @@ requestedSchema: {
       "enumNames": [
         "Front wall above scoop (most common)",
         "Scoop side wall (compact)",
-        "Label tab back / top (most prominent)",
+        "Label tab back / top (most prominent, most tunable)",
         "Front lip edge (thin)"
       ],
       "title": "Label location",
-      "default": "front_wall_above_scoop"
+      "default": "label_tab_back"
     },
-    "embedding_method": {
+    "embedding_type": {
       "type": "string",
       "enum": [
-        "cut_pocket",
-        "surface_relief",
-        "engraved"
+        "join_raised",
+        "cut_recessed",
+        "hybrid_icon_raised"
       ],
       "enumNames": [
-        "Cut pocket (recessed, standard)",
-        "Surface relief (embossed)",
-        "Engraved (very shallow, subtle)"
+        "Join (raised, embossed)",
+        "Cut (recessed, flush)",
+        "Hybrid (icon raised, text cut)"
       ],
-      "title": "Embedding method",
-      "default": "cut_pocket"
+      "title": "Embedding type",
+      "default": "join_raised"
     },
     "depth_mm": {
       "type": "number",
-      "title": "Depth (mm)",
-      "description": "Pocket/relief/engraved depth: 0.4 (standard), 0.3 (subtle), 0.5 (pronounced), or 0.2 (engraved)",
-      "default": 0.4
+      "title": "Embedding depth (mm)",
+      "description": "0.3 (subtle), 0.5 (standard), 0.7 (pronounced)",
+      "default": 0.5
+    },
+    "icon_text_ratio": {
+      "type": "number",
+      "title": "Icon-to-text ratio (icon width ÷ text height)",
+      "description": "1.0 (balanced), 1.2 (icon-prominent), 1.5 (icon-dominant)",
+      "default": 1.2
     }
   }
 }
 ```
 
 **Exit validation:**
-- Location and method chosen and confirmed
+- Location, embedding type, depth, and icon/text ratio confirmed
 - Bin component verified
-- Cannot proceed until confirmed
+- Cannot proceed until all choices confirmed
 
-### Step 2: Resolve Hardware Icon
+### Step 2: Resolve Hardware Icon and Size
 
-**Entry condition:** Step 1 complete, location and method chosen
+**Entry condition:** Step 1 complete, location and embedding type chosen
 
 **Actions:**
 1. Ask user for hardware type, thread (e.g., `M5`), and length(s)
@@ -130,166 +145,205 @@ requestedSchema: {
 2. Run `hardware-icons.search_icons` with category, head, drive, thread filters
 3. If no match or multiple matches, ask user to clarify
 4. Run `hardware-icons.get_icon` with the chosen id; store the SVG
-5. Report to user: "Icon resolved: [name] ([id])"
+5. **Calculate scaled size:**
+   - Target icon width = `BinLabelIconWidth_mm` (from parameters, typically 10 mm)
+   - Actual icon width = `BinLabelIconScaleFactor` × target
+   - Text cap height = target icon width ÷ `BinLabelIconTextRatio`
+   - Example: target 10 mm, ratio 1.2 → icon 10 mm, text 8.3 mm
+6. Report to user: "Icon resolved: [name] ([id]), scaled to [W]×[H] mm"
 
 **Exit validation:**
 - Exactly one icon id selected
-- SVG retrieved and stored (use the `svg` string from get_icon)
+- SVG retrieved and stored
+- Scaling calculated and confirmed
 - Cannot proceed without valid icon
 
-### Step 3: Calculate Label Placement on Bin
+### Step 3: Tune Placement (Location-Specific Offsets)
 
-**Entry condition:** Step 2 complete, icon resolved
+**Entry condition:** Step 2 complete, icon resolved and scaled
 
 **Actions:**
 
-Based on `label_location` and bin geometry, calculate the placement origin (sketch plane, offset):
+Based on `label_location`, determine placement parameters. For **label_tab_back** (most common):
 
-**Front wall above scoop:**
-- Plane: YZ (looking at front)
-- Offset: X = `-GF_XI` (bin's inner wall at front)
-- Target sketch Y: 7 mm (bottom of cavity, above scoop)
-- Icon center: Y ≈ 15–20 mm (above scoop radius)
-- Text baseline: Y ≈ 10 mm (below icon)
+**Label Tab Back (top lid) — Tunable Placement:**
+- Coordinate system: Bin's local origin at center; Y runs left-right, Z up
+- Tab back is flat horizontal surface at `Z = GF_H − GF_Tab_H/2`
+- Icon center Y: `−(GF_YI − BinLabelTab_Y_offset)` (from back edge, inboard)
+- Icon center X: `0` (bin centerline, symmetric)
+- Icon center Z: `Z_tab + BinLabelTab_Z_lift` (above tab surface)
+- **Tuning parameters to ask user:**
+  ```
+  ask_user: "Fine-tune label placement on tab?"
+  - Tab Y offset (inboard from back): −1 to −4 mm [−2 mm default]
+  - Tab Z lift (above surface): −1 to +1 mm [0 mm default]
+  - Rotation around bin Z: 0, 90, 180, 270° [0° default]
+  ```
 
-**Scoop side wall:**
-- Plane: YZ
-- Offset: X = `-GF_XI + 5` (5 mm inboard from front)
-- Target sketch Y: 7 + GF_Scoop_R/2 (mid-height of scoop)
-- Smaller scale: icon 8×5 mm, text 2 mm cap height
+**Other locations (reference):**
+- **Front wall**: YZ plane, offset X = `−GF_XI`; ask Y and Z position
+- **Scoop side**: YZ plane on curved surface; ask side (left/right) and Y position
+- **Front lip**: YZ plane at edge; ask Y and X position
 
-**Label tab back:**
-- Plane: XY (looking down)
-- Offset: Z = `GF_H - GF_Tab_H / 2` (mid-height of tab ledge)
-- Target sketch Y: `GF_YI - 2` (inboard 2 mm from back rim)
-- Icon center: X ≈ 0 (bin center)
-- Larger scale: icon 12×8 mm, text 3.5 mm cap height
-
-**Front lip edge:**
-- Plane: YZ
-- Offset: X = `GF_L / 2 - 1` (1 mm inboard from front edge)
-- Target sketch Y: 7 mm (bottom of cavity)
-- Thin icon: 10×6 mm, text 2 mm cap height
-
-Report to user: "Placement: sketch plane [plane], offset [value], estimated center [X, Y, Z]"
+Report to user: "Placement: [location], offset [params], centered at [X, Y, Z]"
 
 **Exit validation:**
 - Placement origin calculated
-- Sketch plane and offset confirmed suitable
+- All offsets/rotations confirmed suitable for location
 - Cannot proceed until geometry fits in chosen location
 
-### Step 4: Activate Bin Component and Create Label Sketch
+### Step 4: Activate Bin Component and Create Sketch Plane
 
 **Entry condition:** Step 3 complete, placement calculated
 
 **Actions:**
 1. Run `component.activate {component: "GF Bin*"}` to work inside the bin
-2. Run `sketch.create {plane: "[plane]", offset: "[offset]", name: "[bin name] - Label sketch"}`
-3. Report to user: "Created sketch on [plane] at offset [value]"
+2. Determine sketch plane based on location (XY for tab back, YZ for front/sides)
+3. Run `sketch.create {plane: "[plane]", offset: "[offset]", name: "[bin name] - Label [location]"}`
+4. Run `sketch.set_workplane {point: [X_center, Y_center, Z_center], normal: [nx, ny, nz]}`
+5. Report to user: "Created sketch plane on [plane] at [offset], center [X, Y, Z]"
 
 **Exit validation:**
-- Sketch created and active
+- Sketch created and active on correct plane
+- Workplane positioned at label center
 - Cannot proceed until sketch is ready
 
-### Step 5: Insert Icon and Text into Sketch
+### Step 5: Insert Icon SVG and Text as Sketch Geometry
 
 **Entry condition:** Step 4 complete, sketch active
 
 **Actions:**
 
 **A. Insert icon SVG:**
-1. Calculate icon scale to fit `BinLabelIconWidth` × `BinLabelIconHeight`
-   - If icon aspect ratio > 1.5625: use `width` parameter, else use `height`
-   - Example: button-head screw is 17.6 × 10 mm → scale to width 12 mm
-2. Run `sketch.insert_svg {text: "[SVG]", at: [X_icon, Y_icon], align: "center", height: 8, fixed: true}`
-3. Run `sketch.finish`
-4. Report: "Icon inserted, scaled to [width] × [height] mm"
+1. Calculate icon scale:
+   - Desired width = `BinLabelIconScaleFactor` × `BinLabelIconWidth_mm`
+   - SVG original aspect ratio from `get_icon` response
+   - If aspect ratio > 1.5: scale to width, else scale to height
+2. Run `sketch.insert_svg {text: "[SVG]", at: [X_icon, Y_icon, 0], align: "center", width: [scaled_W], fixed: true}`
+3. Run `sketch.finish` (commit icon sketch)
+4. Report: "Icon inserted, scaled to [W]×[H] mm"
 
 **B. Insert text:**
 1. Text format: `[thread] [lengths with / for ranges]`
    - Examples: `M5 40`, `M4 20/15`, `M6 85/65`
    - Nuts/washers: `M5` only
-2. Run `sketch.create {plane: "[plane]", offset: "[offset]", name: "[bin name] - Label text"}`
-3. Run `sketch.text {text: "[TEXT]", at: [X_text, Y_text], height: BinLabelTextHeight, font: "Arial", bold: true, align: "left", vertical_align: "middle"}`
-4. Run `sketch.finish`
-5. Measure text bbox (see Step 6); if text overflows location, reduce cap height to 2 mm and retry
+2. Text cap height = icon width ÷ `BinLabelIconTextRatio`
+3. Run `sketch.create {plane: "[plane]", offset: "[offset]", name: "[bin name] - Label text"}`
+4. Run `sketch.text {text: "[TEXT]", at: [X_text, Y_text, 0], height: [cap_height], font: "Arial", bold: true, align: "center", vertical_align: "middle"}`
+5. Run `sketch.finish` (commit text sketch)
+6. Verify text fits location: measure bbox, confirm text width < location width by 2 mm minimum
 
 **Exit validation:**
 - Icon sketch has dof 0, solved
 - Text sketch has dof 0, solved
-- Icon and text fit within chosen location boundary
-- Cannot proceed if text overflows
+- Icon and text both fit location with 2 mm minimum clearance
+- Cannot proceed if either sketch has dof > 0 or text overflows
 
-### Step 6: Extrude Label into Bin and Validate
+### Step 6: Extrude Icon and Text as 3D Objects
 
 **Entry condition:** Step 5 complete, both sketches created and solved
 
 **Actions:**
 
-1. **Extrude icon:**
-   ```
-   solid.extrude {
-     sketch: "[bin name] - Label sketch",
-     distance: BinLabelDepth,
-     operation: "[cut | join]",
-     targets: ["GF Bin"],
-     name: "[bin name] Label icon"
-   }
-   ```
+**A. Extrude icon:**
+```
+solid.extrude {
+  sketch: "[bin name] - Label [location]",
+  distance: BinLabelEmbeddingDepth,
+  operation: "[join | cut]",
+  targets: ["GF Bin"],
+  name: "[bin name] Label icon 3D"
+}
+```
 
-2. **Extrude text:**
-   ```
-   solid.extrude {
-     sketch: "[bin name] - Label text",
-     distance: BinLabelDepth,
-     operation: "[cut | join]",
-     targets: ["GF Bin"],
-     name: "[bin name] Label text"
-   }
-   ```
+**B. Extrude text:**
+```
+solid.extrude {
+  sketch: "[bin name] - Label text",
+  distance: BinLabelEmbeddingDepth,
+  operation: "[join | cut]",
+  targets: ["GF Bin"],
+  name: "[bin name] Label text 3D"
+}
+```
 
-3. **Inspect and validate:**
+For **hybrid** (icon raised, text cut):
+- Icon: use `operation: "join"`
+- Text: use `operation: "cut"`
+
+**Exit validation:**
+- Both extrusions complete with no errors
+- Operations applied to GF Bin
+- Cannot proceed until both succeed
+
+### Step 7: Inspect and Validate Embedded Label Geometry
+
+**Entry condition:** Step 6 complete, both extrusions applied
+
+**Actions:**
+
+1. **Inspect design:**
    - Run `inspect_design {bodies: "names", timeline: "summary"}`
    - Verify `GF Bin` body still exists and is closed
    - Check for no errors or warnings in timeline
-   - Report volume and bbox change (should be modest, −0.3% to −0.8% for cut)
+   - Report: "GF Bin closed and valid"
+
+2. **Volume and bbox validation:**
+   - Previous volume: `V_before`
+   - Current volume: `V_after`
+   - Change: `(V_after - V_before) / V_before * 100%`
+   - Expected: −0.5% to −2% for cut, +0.1% to +0.5% for join (depending on icon complexity)
+   - Report: "Volume change: [X%]"
+
+3. **Measure label geometry:**
+   - Icon dimensions: `inspect_design` or `measure` on icon body
+   - Text dimensions: measure cap height and bbox
+   - Confirm icon and text at specified `BinLabelEmbeddingDepth`
+   - Report: "Icon: [W]×[H] mm, Text: [W]×[H] cap height [K] mm, Depth: [D] mm"
 
 4. **Visual check:**
-   - Take a screenshot with view focused on the label location
-   - Confirm icon and text are visible and positioned correctly
-   - Report to user with screenshot
+   - Take a screenshot focused on label location
+   - Confirm icon and text are visible and readable from multiple angles
+   - Confirm embedding (join/cut) looks correct—no gaps, flush edges
+   - Report: "Visual inspection passed"
 
 **Exit validation:**
-- Label extrusions complete with no errors
-- GF Bin body remains closed and valid
-- Geometric changes are as expected (small volume loss)
-- Screenshot confirms visual placement
-- Cannot proceed until validated
+- GF Bin closed and valid
+- Volume change within expected range
+- Label geometry measurements match specification
+- Screenshot confirms visual placement and embedding quality
+- Cannot proceed until all checks pass
 
-### Step 7: Save and Export
+### Step 8: Save and Export
 
-**Entry condition:** Step 6 complete and validated
+**Entry condition:** Step 7 complete and validated
 
 **Actions:**
 
 1. **Save CAD:**
    - Run `save` (no path; uses existing file)
    - Verify file saved successfully
-   - Report: "Design saved"
+   - Report: "Design saved: [file path]"
 
-2. **Export 3MF (optional, recommended):**
-   - Run `file.export {format: "3mf", bodies: ["GF Bin"], path: "[project]/gridfinity/[bin name]/[bin name]-labeled.3mf"}`
+2. **Export 3MF (recommended):**
+   - Run `export {format: "3mf", bodies: ["GF Bin"], path: "[project]/gridfinity/[bin name]/[bin name]-embedded-label.3mf"}`
    - Verify file created
-   - Report path and file size
+   - Report: "3MF exported: [file path], size: [MB]"
+
+3. **Document label spec:**
+   - Record label text, icon id, location, embedding type, depth
+   - Save parameters used to a comment or document header
+   - Example: `Label: M5 40mm button-head, Label Tab Back, Join 0.5mm, Icon 10mm, Text 8.3mm, Ratio 1.2`
 
 **Exit validation:**
 - CAD file saved
 - 3MF exported (if requested)
-- Cannot proceed (workflow complete)
+- Label spec documented
+- Workflow complete
 
 ## Completion and Final Report
 
-Upon passing all 7 steps, provide structured summary:
+Upon passing all 8 steps, provide structured summary:
 
 ```
 ✓ Gridfinity Bin Label Embedded Successfully
@@ -297,26 +351,32 @@ Upon passing all 7 steps, provide structured summary:
 Bin:
   - Name: [bin name]
   - Label location: [location]
-  - Embedding method: [cut pocket | surface relief | engraved]
-  - Depth: [depth] mm
+  - Embedding type: [join (raised) | cut (recessed) | hybrid]
+  - Embedding depth: [depth] mm
 
 Label Content:
   - Hardware: [type, thread, length(s)]
-  - Icon: [name] ([id])
-  - Text: [text]
+  - Icon: [name] ([id]), scaled to [W]×[H] mm
+  - Text: [text], cap height [K] mm
+  - Icon/text ratio: [ratio]
+
+Placement (Label Tab Back example):
+  - Position: X=0 (centered), Y=[offset] mm from back, Z=[lift] mm above surface
+  - Rotation: [angle]°
 
 Verification:
   - GF Bin body: closed, valid  ✓
-  - Volume change: [−X%]  ✓
+  - Volume change: [X%]  ✓
   - Sketch dof: 0 (both)  ✓
   - Timeline: no errors  ✓
-  - Visual placement: confirmed  ✓
+  - Visual inspection: 3D objects embedded correctly  ✓
+  - Embedding quality: [join/cut] flush, no gaps  ✓
 
 Files:
   - CAD: [path]/[name].sc
-  - 3MF: [path]/[name]-labeled.3mf
+  - 3MF: [path]/[name]-embedded-label.3mf
 
-Ready for printing. Label is embedded in bin geometry; no separate component.
+Ready for printing. Label is embedded as 3D geometry in bin; no separate component.
 ```
 
 ## Ask before proceeding when
@@ -324,19 +384,63 @@ Ready for printing. Label is embedded in bin geometry; no separate component.
 - The active design has no Gridfinity bin (ask user to open the correct design)
 - Hardware type is ambiguous (ask for clarification)
 - Icon search returns no match or multiple matches (ask user to pick)
-- Calculated label placement would overlap existing features (suggest alternative location)
-- Text overflows the available space even at 2 mm cap height (ask user to shorten text)
+- **Icon/text sizing would be unbalanced** (ask user to adjust `BinLabelIconTextRatio`)
+- **For label_tab_back location:** Ask user to tune placement offsets:
+  - Tab Y offset (inboard distance): default −2 mm, offer ±1 mm range
+  - Tab Z lift (above surface): default 0 mm, offer ±1 mm range
+  - Rotation around bin Z: default 0°, offer 0, 90, 180, 270°
+- Text overflows the available space (ask user to shorten text or reduce ratio)
 - Bin body has errors or warnings (ask user to fix bin first)
-- The user has not confirmed location and embedding method (ask again)
+- The user has not confirmed location, embedding type, depth, and icon/text ratio (ask again)
 
 ## Do not
 
 - Create a separate `Label NN` component (this skill embeds, not components)
-- Add a backing plate or frame (direct inlay only)
+- Add a backing plate, border, or separate frame (direct embedded geometry only)
 - Proceed with extrude if sketches have dof > 0 (fully constrain first)
-- Skip validation checks (inspect and screenshot after each major operation)
-- Silently reduce text height (ask user first)
+- Skip validation checks (inspect, measure, and screenshot after each major operation)
+- Silently adjust icon or text size without asking user
+- Silently adjust placement tuning parameters without asking user (especially for label tab)
 - Proceed if bin body is not closed or has errors
+- Use cut-only embedding on curved surfaces (use join or hybrid on scoop side wall)
+- Embed at depth > 0.8 mm (risk of weakening bin wall)
+- Proceed if icon and text overlap (minimum 2 mm clearance required)
+
+## Icon/Text Sizing Guide
+
+The **icon/text ratio** (`BinLabelIconTextRatio`) controls visual balance:
+
+| Ratio | Icon Width | Text Cap Height | Use case |
+|---|---|---|---|
+| **1.0** | 10 mm | 10 mm | Balanced, equal prominence |
+| **1.2** | 10 mm | 8.3 mm | Icon-primary (most common) |
+| **1.5** | 10 mm | 6.7 mm | Icon-dominant; small text |
+| **0.8** | 10 mm | 12.5 mm | Text-primary; small icon (rare) |
+
+**Scaling factors** (independent):
+- `BinLabelIconScaleFactor`: 0.8–1.2 (smaller/larger icon)
+- `BinLabelTextScaleFactor`: 0.7–1.3 (smaller/larger text, independent of icon)
+
+Apply both before ratio calculation:
+```
+Final icon width = BinLabelIconWidth_mm × BinLabelIconScaleFactor
+Final text height = (icon width ÷ BinLabelIconTextRatio) × BinLabelTextScaleFactor
+```
+
+## Label Tab Placement Tuning (Most Common Use Case)
+
+For **label_tab_back** location, three parameters control placement:
+
+| Parameter | Range | Default | Effect |
+|---|---|---|---|
+| `BinLabelTab_Y_offset` | −1 to −4 mm | −2 mm | Distance inboard from back edge of tab (more negative = farther back) |
+| `BinLabelTab_Z_lift` | −1 to +1 mm | 0 mm | Vertical lift above tab surface; +0.5 mm for subtle raise, 0 for flush |
+| `BinLabelTab_rotation_deg` | 0, 90, 180, 270 | 0° | Rotation around bin's Z axis (0° = text reads left-to-right) |
+
+**Examples:**
+- **Flush, centered, horizontal:** Y offset −2 mm, Z lift 0 mm, rotation 0°
+- **Subtle raised, inboard, horizontal:** Y offset −3 mm, Z lift 0.5 mm, rotation 0°
+- **Flush, inboard, rotated 90°:** Y offset −3 mm, Z lift 0 mm, rotation 90° (sideways text)
 
 ## References
 
