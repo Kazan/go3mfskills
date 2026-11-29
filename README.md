@@ -7,27 +7,24 @@ analysis of
 `a2f8db6`, the 3MF Core 1.4.0 and Production 1.2 specs, and Bambu
 Studio's 3MF code.
 
-It also includes SolidCraft modeling skills for hardware labels and standard
-42 mm Gridfinity baseplates, bins, inserts and drawer layouts.
+It also includes SolidCraft modeling skills for standard 42 mm Gridfinity
+baseplates, bins, inserts, drawer layouts and embedded bin labels.
 
 ## Contents
 
 The plugin ships three skills:
 
 - [go-3mf](skills/go-3mf/SKILL.md): 3MF in Go (below).
-- [solidcraft-hardware-label](skills/solidcraft-hardware-label/SKILL.md):
-  adds a 42 x 14 x 0.92 mm hardware organizer label (icon from the
-  `hardware-icons` MCP server, flush two-colour inlays) to the active
-  SolidCraft design, one component per label on a growing square grid.
-  Needs the `solidcraft` and `hardware-icons` MCP servers.
-  The default thickness aligns with a 0.20 mm first layer followed by six
-  0.12 mm layers, keeping the nominal sliced height below 1 mm.
 - [solidcraft-gridfinity](skills/solidcraft-gridfinity/SKILL.md):
   models standard 42 mm baseplates, open/divided bins, object-shaped inserts
   and drawer-fitting layouts. Includes sourced mating dimensions and executed
   SolidCraft command recipes with independent volume/rebuild checks.
-  Needs the `solidcraft` MCP server. Defaults to non-stacking bins without
-  hardware holes; slicer and physical fit checks remain necessary.
+  Needs the `solidcraft` MCP server. Offers an optional stacking lip (with a
+  ledge-free scoop) and no hardware holes; slicer and physical fit checks
+  remain necessary.
+- [solidcraft-gridfinity-bin-labels](skills/solidcraft-gridfinity-bin-labels/SKILL.md):
+  embeds icons and text directly into an existing Gridfinity bin.
+  Needs the `solidcraft` and `hardware-icons` MCP servers.
 
 The go-3mf `SKILL.md` sends the agent to a task guide (read, edit, write or
 validate) and lists the supporting references:
@@ -40,15 +37,14 @@ three-mf-go-skills/            plugin root
     references/                read/edit/write/validate guides + 9 references
                                (project-analysis.md: stlTexturizer analysis)
     scripts/                   Go module example.com/threemf + cmd/inspect3mf
-  skills/solidcraft-hardware-label/
-    SKILL.md                   label spec, workflow, when to ask, grid layout
-    REFERENCE.md               verified SolidCraft command recipe and checks
   skills/solidcraft-gridfinity/
     SKILL.md                   task router, bin options form, defaults, checks
     references/
       geometry.md              sourced foot/socket dimensions, volume equations
       recipes.md               executed bin/plate/scoop/tab/divider/pocket commands
       layouts.md               drawer fitting, cell allocation and print sizing
+  skills/solidcraft-gridfinity-bin-labels/
+    SKILL.md                   embedded bin label workflow and checks
 ```
 
 This follows the [Agent Skills layout](https://agentskills.io/specification):
@@ -72,6 +68,23 @@ In VS Code, use `Chat: Install Plugin From Source`. Alternatively, copy
 The same standalone installation works for `skills/solidcraft-gridfinity/`:
 copy that entire folder to your client's skills directory. Its references
 are self-contained; SolidCraft's MCP server provides the modeling tools.
+
+### Hardware icons MCP server
+
+The hardware catalog, SVG assets, generators, MCP implementation and
+[solidcraft-hardware-label skill](../hardware-labels/skills/solidcraft-hardware-label/SKILL.md)
+now live in the separate [hardware-labels project](../hardware-labels/README.md).
+The Gridfinity skills remain here; embedded bin labels continue to use
+`hardware-icons`.
+
+Build its Docker image from this repository root:
+
+```sh
+docker build -f ../hardware-labels/mcp-impl/Dockerfile -t hardware-icons-mcp ../hardware-labels
+```
+
+This repository's `.mcp.json` still registers the same image; no client
+configuration change is required.
 
 ## Running the code
 

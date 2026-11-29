@@ -1,6 +1,6 @@
 {
   "name": "go-3mf",
-  "description": "Read, edit, validate and generate 3MF files in Go, including Bambu Studio projects; model hardware labels and standard 42 mm Gridfinity baseplates, bins, inserts and drawer layouts in SolidCraft.",
+  "description": "Read, edit, validate and generate 3MF files in Go, including Bambu Studio projects; model standard 42 mm Gridfinity baseplates, bins, inserts, drawer layouts and embedded bin labels in SolidCraft.",
   "version": "0.1.0",
   "license": "AGPL-3.0-only",
   "keywords": ["3mf", "go", "3d-printing", "bambu-studio", "opc", "solidcraft", "gridfinity"],
